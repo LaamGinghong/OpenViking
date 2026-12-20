@@ -1,5 +1,5 @@
 ---
-"@openviking/react": minor
+'@openviking/react': minor
 ---
 
 ## en-US

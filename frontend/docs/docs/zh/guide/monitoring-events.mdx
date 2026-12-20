@@ -339,7 +339,7 @@ Ready &
 ### StreamReadFault
 
 ```ts
-(Fault<'network' | 'response-read' | 'unknown'>) & RequestSummary;
+Fault<'network' | 'response-read' | 'unknown'> & RequestSummary;
 ```
 
 ### PollFields
@@ -356,7 +356,7 @@ Ready &
 ### PollRequestFault
 
 ```ts
-(Fault<
+Fault<
   | 'network'
   | 'http'
   | 'business'
@@ -364,13 +364,13 @@ Ready &
   | 'response-read'
   | 'host-service'
   | 'unknown'
->) & PollFields;
+> & PollFields;
 ```
 
 ### PollProtocolFault
 
 ```ts
-(Fault<'protocol'>) & PollFields;
+Fault<'protocol'> & PollFields;
 ```
 
 ### PollRecovered

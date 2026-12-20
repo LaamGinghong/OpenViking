@@ -4,8 +4,13 @@ import { readdir } from 'node:fs/promises';
 import test from 'node:test';
 
 const root = new URL('../../', import.meta.url);
-const manifest = JSON.parse(await readFile(new URL('packages/react/package.json', root), 'utf8'));
-const processSource = await readFile(new URL('scripts/test-process.mjs', root), 'utf8');
+const manifest = JSON.parse(
+  await readFile(new URL('packages/react/package.json', root), 'utf8'),
+);
+const processSource = await readFile(
+  new URL('scripts/test-process.mjs', root),
+  'utf8',
+);
 const packageScript = manifest.scripts.test;
 const fullSuiteScript = manifest.scripts['test:all'];
 
@@ -42,6 +47,9 @@ test('the repository keeps an explicit full-suite entry point', async () => {
   const testFiles = (await readdir(new URL('test/', import.meta.url)))
     .filter((file) => file.endsWith('.test.mjs'))
     .sort();
-  assert.ok(testFiles.length > 400, `unexpectedly small test inventory: ${testFiles.length}`);
+  assert.ok(
+    testFiles.length > 400,
+    `unexpectedly small test inventory: ${testFiles.length}`,
+  );
   assert.match(processSource, /packages\/react\/test\/\*\.test\.mjs/u);
 });

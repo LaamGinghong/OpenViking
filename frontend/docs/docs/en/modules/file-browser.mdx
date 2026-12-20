@@ -148,33 +148,31 @@ Opening a folder automatically expands a chain of sole child folders. Expansion 
 <Tabs>
 <Tab label="Props">
 
-| Property                  | Description                                                                                                                                          | Type                                                                            | Default       |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------- |
-| uri                       | Use with onNavigate and omit defaultUri. Pass null to clear the selection.                                                                           | `string \| null`                                                                | -             |
-| defaultUri                | Initial resource in uncontrolled mode. Omit for no selection.                                                                                        | `string \| null`                                                                | -             |
-| onNavigate                | Commit the URI for row or resource. A reselect or missing event identifies the original target.                                                      | `(intent: FileBrowserNavigation) => void`                                       | -             |
-| rootUri                   | Root of the tree; limits browsing and search to this subtree                                                                                         | `string`                                                                        | `'viking://'` |
-| defaultExpansion          | Initial directory or saved snapshot. Without a snapshot a controlled URI is revealed on mount.                                                       | `string \| FileBrowserExpansionSnapshot`                                        | -             |
-| onExpansionSnapshotChange | Reports the complete snapshot, including optional ordered `pendingEdits`. Save the full object for restoration.                                      | `(snapshot: FileBrowserExpansionSnapshot) => void`                              | -             |
-| readOnly                  | Disable writes or return true to restrict a particular operation. Cannot grant access.                                                               | `boolean \| ((target: FileBrowserWriteTarget) => boolean)`                      | `false`       |
-| acl                       | Enable grants. Use enabled: false with deniedEntries: hide for filtering only.                                                                       | `boolean \| FileBrowserAclOptions \| { enabled: false, deniedEntries: 'hide' }` | `false`       |
-| agentConnect              | Built-in connection drawer. Mutually exclusive with slots.connectAgent.                                                                              | `AgentConnectProps`                                                             | -             |
-| onImportResources         | Handles the default import action. Read-only mode disables the button and suppresses the callback.                                                   | `() => void`                                                                    | -             |
-| previewActions            | Shows or hides the built-in preview actions, see `FileBrowserPreviewActions` below                                                                   | `FileBrowserPreviewActions`                                                     | -             |
-| systemFileEditing         | Editing configuration for one system file, subject to read-only mode.                                                                                | `FileBrowserProps['systemFileEditing']`                                         | -             |
-| experienceDataSource      | Overrides individual requests for the built-in experience dashboard and keeps its UI, paging, and retry behavior                                     | `ExperienceDataSource`                                                          | -             |
-| slots                     | Custom tree, preview and state content; see the Slots tab for individual fields.                      | `FileBrowserProps['slots']`                                                     | -             |
-| className, style          | Root style and layout with accessibility, focus and keyboard attributes                                                                              | HTML attributes                                                                 | -             |
-| confirmResourceLeave      | Confirm before changing resources, dashboards or preview tabs. Return false to stay.                                                                 | `() => boolean \| Promise<boolean>`                                             | -             |
-| onEditingStateChange      | Notify the host when editing or unsaved changes change                                                                                               | `(editing: boolean, dirty: boolean) => void`                                    | -             |
-
-
+| Property                  | Description                                                                                                      | Type                                                                            | Default       |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------- |
+| uri                       | Use with onNavigate and omit defaultUri. Pass null to clear the selection.                                       | `string \| null`                                                                | -             |
+| defaultUri                | Initial resource in uncontrolled mode. Omit for no selection.                                                    | `string \| null`                                                                | -             |
+| onNavigate                | Commit the URI for row or resource. A reselect or missing event identifies the original target.                  | `(intent: FileBrowserNavigation) => void`                                       | -             |
+| rootUri                   | Root of the tree; limits browsing and search to this subtree                                                     | `string`                                                                        | `'viking://'` |
+| defaultExpansion          | Initial directory or saved snapshot. Without a snapshot a controlled URI is revealed on mount.                   | `string \| FileBrowserExpansionSnapshot`                                        | -             |
+| onExpansionSnapshotChange | Reports the complete snapshot, including optional ordered `pendingEdits`. Save the full object for restoration.  | `(snapshot: FileBrowserExpansionSnapshot) => void`                              | -             |
+| readOnly                  | Disable writes or return true to restrict a particular operation. Cannot grant access.                           | `boolean \| ((target: FileBrowserWriteTarget) => boolean)`                      | `false`       |
+| acl                       | Enable grants. Use enabled: false with deniedEntries: hide for filtering only.                                   | `boolean \| FileBrowserAclOptions \| { enabled: false, deniedEntries: 'hide' }` | `false`       |
+| agentConnect              | Built-in connection drawer. Mutually exclusive with slots.connectAgent.                                          | `AgentConnectProps`                                                             | -             |
+| onImportResources         | Handles the default import action. Read-only mode disables the button and suppresses the callback.               | `() => void`                                                                    | -             |
+| previewActions            | Shows or hides the built-in preview actions, see `FileBrowserPreviewActions` below                               | `FileBrowserPreviewActions`                                                     | -             |
+| systemFileEditing         | Editing configuration for one system file, subject to read-only mode.                                            | `FileBrowserProps['systemFileEditing']`                                         | -             |
+| experienceDataSource      | Overrides individual requests for the built-in experience dashboard and keeps its UI, paging, and retry behavior | `ExperienceDataSource`                                                          | -             |
+| slots                     | Custom tree, preview and state content; see the Slots tab for individual fields.                                 | `FileBrowserProps['slots']`                                                     | -             |
+| className, style          | Root style and layout with accessibility, focus and keyboard attributes                                          | HTML attributes                                                                 | -             |
+| confirmResourceLeave      | Confirm before changing resources, dashboards or preview tabs. Return false to stay.                             | `() => boolean \| Promise<boolean>`                                             | -             |
+| onEditingStateChange      | Notify the host when editing or unsaved changes change                                                           | `(editing: boolean, dirty: boolean) => void`                                    | -             |
 
 </Tab>
 <Tab label="Slots">
 
 **FileBrowserSlots**
-| Property     | Description                                                          | Type                                                        | Default |
+| Property | Description | Type | Default |
 | ------------ | -------------------------------------------------------------------- | ----------------------------------------------------------- | ------- |
 | footerMeta | Append footer metadata for the file or directory. | `ComponentType<FileBrowserFooterMetaSlotProps>` | - |
 | extraActions | Appended to the default action area; hidden while editing. | `ReactNode` | - |
@@ -188,7 +186,6 @@ Opening a folder automatically expands a chain of sole child folders. Expansion 
 | errorFallback | Replacement content for rendering errors. | `ErrorFallback` | - |
 
 Each item is a single action or an array of actions; see [FilePreview](../components/file-preview) for the action format.
-
 
 </Tab>
 </Tabs>
@@ -541,7 +538,6 @@ Pass host request functions through `experienceDataSource`. Omitted functions us
 ### Experience dashboard sections
 
 Use `slots.dashboard` to replace the whole view or return `children` for the built-in dashboard. For custom sections, supply data and slots to a standalone [ExperienceDashboard](./experience-dashboard). Alternatively pass source. Import ExperienceDataSource from the experience dashboard module.
-
 
 ### Draft protection and system file editing
 

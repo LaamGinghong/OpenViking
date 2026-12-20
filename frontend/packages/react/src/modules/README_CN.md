@@ -11,7 +11,7 @@
 | `file-browser`         | `FileBrowser`         | `@openviking/react/modules/file-browser`         | 围绕同一个当前资源的目录树、搜索与文件预览                        |
 | `console`              | `Console`             | `@openviking/react/modules/console`              | 同一面板内的对话（`VikingBot`）与命令（`CommandConsole`）两种模式 |
 | `scope-cascade`        | `ScopeCascade`        | `@openviking/react/modules/scope-cascade`        | 级联的库、空间与用户选择器                                        |
-| `experience-dashboard` | `ExperienceDashboard` | `@openviking/react/modules/experience-dashboard` | 静态经验列表与按需加载的分析详情                                |
+| `experience-dashboard` | `ExperienceDashboard` | `@openviking/react/modules/experience-dashboard` | 静态经验列表与按需加载的分析详情                                  |
 
 每个区块还有样式入口 `@openviking/react/modules/<区块>/style.css`，它包含所组合组件的样式。用法、属性和示例见[区块文档](../../../../docs/docs/zh/modules/index.mdx)。
 

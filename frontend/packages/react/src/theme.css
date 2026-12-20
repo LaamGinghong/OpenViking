@@ -69,6 +69,7 @@
 .ov-file-preview,
 .ov-file-preview__menu-surface,
 .ov-error-boundary,
+.ov-error-content,
 .ov-file-tree,
 .ov-file-tree__info-popover,
 .ov-module-placeholder,
@@ -119,6 +120,12 @@
   --ov-ui-empty-description-default: #787891;
   --ov-ui-text-description-default: rgb(0 0 0 / 40%);
   --ov-ui-text-disabled-default: #a5a7bb;
+  --ov-ui-error-inline-text-default: var(--ov-ui-text-3-default);
+  --ov-ui-error-inline-card-bg-default: rgb(201 203 212 / 20%);
+  --ov-ui-error-inline-card-desc-default: var(--ov-ui-text-3-default);
+  --ov-ui-error-inline-card-btn-bg-default: #ffffff;
+  --ov-ui-error-inline-card-btn-hover-bg-default: #f7f7f9;
+  --ov-ui-error-inline-card-btn-text-default: var(--ov-ui-text-2-default);
 
   /* Chromium's native macOS non-overlay scrollbar palette. */
   --ov-ui-scrollbar-thumb-default: #0000003a;
@@ -272,6 +279,7 @@ html.dark .ov-notification-stack,
 .dark .ov-file-preview,
 .dark .ov-file-preview__menu-surface,
 html.dark .ov-error-boundary,
+html.dark .ov-error-content,
 .dark .ov-file-tree,
 .dark .ov-file-tree__info-popover,
 .dark .ov-module-placeholder,
@@ -302,6 +310,12 @@ html.dark .ov-error-boundary,
   --ov-ui-empty-description-default: var(--ov-ui-text-3-default);
   --ov-ui-text-description-default: rgb(255 255 255 / 40%);
   --ov-ui-text-disabled-default: #42464e;
+  --ov-ui-error-inline-text-default: var(--ov-ui-text-2-default);
+  --ov-ui-error-inline-card-bg-default: rgb(201 203 212 / 14%);
+  --ov-ui-error-inline-card-desc-default: var(--ov-ui-text-2-default);
+  --ov-ui-error-inline-card-btn-bg-default: #3f3f51;
+  --ov-ui-error-inline-card-btn-hover-bg-default: #4d4e63;
+  --ov-ui-error-inline-card-btn-text-default: var(--ov-ui-text-1-default);
 
   --ov-ui-scrollbar-thumb-default: #6b6b6b;
   --ov-ui-scrollbar-thumb-hover-default: #939393;

@@ -148,48 +148,45 @@ export function Workspace({
 <Tabs>
 <Tab label="Props">
 
-| 参数                      | 说明                                                                                                       | 类型                                                                            | 默认值        |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------- |
-| uri                       | 受控资源，配合 onNavigate 回写。null 清空选择。与 defaultUri 互斥                                          | `string \| null`                                                                | -             |
-| defaultUri                | 非受控模式下的初始资源，省略时不选中。                                                                     | `string \| null`                                                                | -             |
-| onNavigate                | 只对 row 或 resource 回写 URI，reselect 和 missing 保留原目标。                                            | `(intent: FileBrowserNavigation) => void`                                       | -             |
-| rootUri                   | 目录树的根，把浏览和搜索的范围限定在这个子树内                                                             | `string`                                                                        | `'viking://'` |
-| defaultExpansion          | 首次展开到目录或恢复快照。没有快照时自动定位受控 URI。                                                     | `string \| FileBrowserExpansionSnapshot`                                        | -             |
-| onExpansionSnapshotChange | 上报完整快照，包括可选且有序的 `pendingEdits`。请保存完整对象以便恢复。                                    | `(snapshot: FileBrowserExpansionSnapshot) => void`                              | -             |
-| readOnly                  | 只读或按操作限制编辑。回调返回 true 时禁止，不能额外授权。                                                 | `boolean \| ((target: FileBrowserWriteTarget) => boolean)`                      | `false`       |
-| acl                       | 开启授权管理。仅过滤时传 enabled: false 与 deniedEntries 为 hide。                                         | `boolean \| FileBrowserAclOptions \| { enabled: false, deniedEntries: 'hide' }` | `false`       |
-| agentConnect              | 内置连接抽屉。不能同时使用 slots.connectAgent。                                                            | `AgentConnectProps`                                                             | -             |
-| onImportResources         | 可写时点击默认导入按钮触发。只读时默认按钮禁用，不执行回调。                                               | `() => void`                                                                    | -             |
-| previewActions            | 显示或隐藏内置的预览操作，类型见下方 `FileBrowserPreviewActions`                                           | `FileBrowserPreviewActions`                                                     | -             |
-| systemFileEditing         | 单个系统文件的编辑配置，仍受只读约束。                                                                     | `FileBrowserProps['systemFileEditing']`                                         | -             |
-| experienceDataSource      | 按需替换内置经验看板的请求，保留原有界面、分页和重试                                                       | `ExperienceDataSource`                                                          | -             |
-| slots                     | 自定义目录栏、预览和状态展示，详细字段见「插槽」Tab。                                               | `FileBrowserProps['slots']`                                                     | -             |
-| className、style          | 根元素外观与布局，支持无障碍、焦点与键盘属性                                                               | HTML 属性                                                                       | -             |
-| confirmResourceLeave      | 切换资源、看板或预览页签前确认。返回 false 保留当前视图                                                    | `() => boolean \| Promise<boolean>`                                             | -             |
-| onEditingStateChange      | 编辑状态或未保存状态变化时通知宿主                                                                         | `(editing: boolean, dirty: boolean) => void`                                    | -             |
-
-
+| 参数                      | 说明                                                                    | 类型                                                                            | 默认值        |
+| ------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------- |
+| uri                       | 受控资源，配合 onNavigate 回写。null 清空选择。与 defaultUri 互斥       | `string \| null`                                                                | -             |
+| defaultUri                | 非受控模式下的初始资源，省略时不选中。                                  | `string \| null`                                                                | -             |
+| onNavigate                | 只对 row 或 resource 回写 URI，reselect 和 missing 保留原目标。         | `(intent: FileBrowserNavigation) => void`                                       | -             |
+| rootUri                   | 目录树的根，把浏览和搜索的范围限定在这个子树内                          | `string`                                                                        | `'viking://'` |
+| defaultExpansion          | 首次展开到目录或恢复快照。没有快照时自动定位受控 URI。                  | `string \| FileBrowserExpansionSnapshot`                                        | -             |
+| onExpansionSnapshotChange | 上报完整快照，包括可选且有序的 `pendingEdits`。请保存完整对象以便恢复。 | `(snapshot: FileBrowserExpansionSnapshot) => void`                              | -             |
+| readOnly                  | 只读或按操作限制编辑。回调返回 true 时禁止，不能额外授权。              | `boolean \| ((target: FileBrowserWriteTarget) => boolean)`                      | `false`       |
+| acl                       | 开启授权管理。仅过滤时传 enabled: false 与 deniedEntries 为 hide。      | `boolean \| FileBrowserAclOptions \| { enabled: false, deniedEntries: 'hide' }` | `false`       |
+| agentConnect              | 内置连接抽屉。不能同时使用 slots.connectAgent。                         | `AgentConnectProps`                                                             | -             |
+| onImportResources         | 可写时点击默认导入按钮触发。只读时默认按钮禁用，不执行回调。            | `() => void`                                                                    | -             |
+| previewActions            | 显示或隐藏内置的预览操作，类型见下方 `FileBrowserPreviewActions`        | `FileBrowserPreviewActions`                                                     | -             |
+| systemFileEditing         | 单个系统文件的编辑配置，仍受只读约束。                                  | `FileBrowserProps['systemFileEditing']`                                         | -             |
+| experienceDataSource      | 按需替换内置经验看板的请求，保留原有界面、分页和重试                    | `ExperienceDataSource`                                                          | -             |
+| slots                     | 自定义目录栏、预览和状态展示，详细字段见「插槽」Tab。                   | `FileBrowserProps['slots']`                                                     | -             |
+| className、style          | 根元素外观与布局，支持无障碍、焦点与键盘属性                            | HTML 属性                                                                       | -             |
+| confirmResourceLeave      | 切换资源、看板或预览页签前确认。返回 false 保留当前视图                 | `() => boolean \| Promise<boolean>`                                             | -             |
+| onEditingStateChange      | 编辑状态或未保存状态变化时通知宿主                                      | `(editing: boolean, dirty: boolean) => void`                                    | -             |
 
 </Tab>
 <Tab label="插槽">
 
 **FileBrowserSlots**
 
-| 字段 | 说明 | 类型 | 默认值 |
-| ---- | ---- | ---- | ---- |
-| footerMeta | 为文件或目录追加底部元信息。 | `ComponentType<FileBrowserFooterMetaSlotProps>` | - |
-| extraActions | 追加到默认操作区末尾，编辑状态下隐藏。 | `ReactNode` | - |
-| actions | 替换默认预览操作，传 `null` 隐藏。 | `ComponentType<FileBrowserPreviewActionsSlotProps> \| null` | - |
-| hiddenPathMenu | 替换隐藏路径菜单。 | `FileBrowserSlots['hiddenPathMenu']` | - |
-| systemDirectoryBody | 替换系统目录正文。 | `ReactNode` | - |
-| connectAgent | 宿主自管连接入口。 | `ComponentType<FileBrowserConnectSlotProps>` | - |
-| importResources | 替换导入入口，传 `null` 隐藏。 | `ComponentType<FileBrowserImportResourcesSlotProps> \| null` | - |
-| dashboard | 替换内置看板，传 `null` 关闭看板发现。 | `ComponentType<FileBrowserDashboardSlotProps> \| null` | - |
-| treeFooter | 目录树滚动区外的底部内容。 | `ReactNode` | - |
-| errorFallback | 渲染错误时的替代内容。 | `ErrorFallback` | - |
+| 字段                | 说明                                   | 类型                                                         | 默认值 |
+| ------------------- | -------------------------------------- | ------------------------------------------------------------ | ------ |
+| footerMeta          | 为文件或目录追加底部元信息。           | `ComponentType<FileBrowserFooterMetaSlotProps>`              | -      |
+| extraActions        | 追加到默认操作区末尾，编辑状态下隐藏。 | `ReactNode`                                                  | -      |
+| actions             | 替换默认预览操作，传 `null` 隐藏。     | `ComponentType<FileBrowserPreviewActionsSlotProps> \| null`  | -      |
+| hiddenPathMenu      | 替换隐藏路径菜单。                     | `FileBrowserSlots['hiddenPathMenu']`                         | -      |
+| systemDirectoryBody | 替换系统目录正文。                     | `ReactNode`                                                  | -      |
+| connectAgent        | 宿主自管连接入口。                     | `ComponentType<FileBrowserConnectSlotProps>`                 | -      |
+| importResources     | 替换导入入口，传 `null` 隐藏。         | `ComponentType<FileBrowserImportResourcesSlotProps> \| null` | -      |
+| dashboard           | 替换内置看板，传 `null` 关闭看板发现。 | `ComponentType<FileBrowserDashboardSlotProps> \| null`       | -      |
+| treeFooter          | 目录树滚动区外的底部内容。             | `ReactNode`                                                  | -      |
+| errorFallback       | 渲染错误时的替代内容。                 | `ErrorFallback`                                              | -      |
 
 操作列表的每一项是单个操作或一组操作（数组），格式见 [FilePreview](../components/file-preview)。
-
 
 </Tab>
 </Tabs>
@@ -541,7 +538,6 @@ export function Explorer({
 ### 经验看板区块
 
 使用 `slots.dashboard` 替换完整看板，返回 `children` 继续展示内置内容。需要自行渲染分区时，可给独立 [ExperienceDashboard](./experience-dashboard) 提供数据和 slots。也可使用 source 加载，ExperienceDataSource 从经验看板模块导入。
-
 
 ### 草稿与系统文件编辑
 

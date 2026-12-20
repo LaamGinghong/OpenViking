@@ -33,7 +33,7 @@ export function useExposure<K extends ShowKey>(
       if (previous.current.shown) return;
       cleanup.current = observeExposure(element, () => {
         previous.current.shown = true;
-        analytics.emit(key, params ?? (() => ({}) as Params<K>));
+        analytics.emit(key, params ?? (() => ({})));
       });
     },
     [analytics, key, identity, params, active],

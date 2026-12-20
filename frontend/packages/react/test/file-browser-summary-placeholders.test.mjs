@@ -94,8 +94,7 @@ test('native directory summary placeholders show level-specific Chinese empty st
   const view = await mount(
     tree(fetch, uri, {
       rootUri: 'viking://',
-      locale: 'zh-CN',
-      dashboardKinds: [],
+      slots: { dashboard: null },
     }),
   );
 

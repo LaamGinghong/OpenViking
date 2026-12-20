@@ -163,7 +163,6 @@ Use `defaultUri` for a starting resource or pair `uri` with `onNavigate` for rou
 
 `confirmResourceLeave` covers resource, dashboard and preview tab changes. Read `ref.current?.getEditor()` inside a save shortcut or draft recovery handler. Menu renderers must stay pure. Use the built-in `agentConnect` drawer or the host's `slots.connectAgent` flow.
 
-
 `onNavigate` receives a single intent. Commit `intent.uri` only for `row` and `resource`. Keep the view on `reselect`. Handle `missing` only if the controlled selection still targets that file. Only `row` and `reselect` carry an entry. Pass preview regions through `slots`. Use `previewActions.exportPackEnabled` to offer directory exports. To hide denied rows without enabling grant management, pass `acl={{ enabled: false, deniedEntries: 'hide' }}`.
 
 ## Directory selection and console mode

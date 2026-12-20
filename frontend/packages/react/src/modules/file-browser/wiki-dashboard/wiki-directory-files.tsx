@@ -1,4 +1,4 @@
-import { Typography } from '@arco-design/web-react';
+import { Tooltip } from '../../../shared/primitives/tooltip/index.js';
 import { WikiEditIcon, WikiWarningIcon } from '../../../icons/index.js';
 import { i18next } from '../../../i18n/instance.js';
 import { MiddleEllipsisPath } from '../../../components/middle-ellipsis-path/index.js';
@@ -22,6 +22,7 @@ export function WikiDirectoryFiles({
   return (
     <ul className="ov-wiki-dashboard__files">
       {data.files.map((file) => {
+        const fileName = file.split('/').pop() || file;
         const content = (
           <>
             <span className="ov-wiki-dashboard__file-status ov-wiki-dashboard__status--unfixed">
@@ -30,9 +31,15 @@ export function WikiDirectoryFiles({
             </span>
             <span className="ov-wiki-dashboard__file-name">
               <WikiFileIcon name={file} />
-              <Typography.Ellipsis expandable={false} showTooltip>
-                {file.split('/').pop() || file}
-              </Typography.Ellipsis>
+              <Tooltip
+                delay={0}
+                content={fileName}
+                shouldOpen={(el) => el.scrollWidth > el.clientWidth}
+              >
+                <span className="ov-wiki-dashboard__file-name-text">
+                  {fileName}
+                </span>
+              </Tooltip>
             </span>
             <span className="ov-wiki-dashboard__file-uri">
               <MiddleEllipsisPath text={file} collapseFromEnd />

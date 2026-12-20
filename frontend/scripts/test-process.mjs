@@ -107,8 +107,18 @@ export function runFrontendTests(cwd, output, targets) {
   );
   const requireFromReact = createRequire(join(packageRoot, 'package.json'));
   const missing = Object.keys(manifest.dependencies ?? {}).filter((name) => {
-    const packagePath = join(packageRoot, 'node_modules', ...name.split('/'), 'package.json');
-    const hoistedPath = join(cwd, 'node_modules', ...name.split('/'), 'package.json');
+    const packagePath = join(
+      packageRoot,
+      'node_modules',
+      ...name.split('/'),
+      'package.json',
+    );
+    const hoistedPath = join(
+      cwd,
+      'node_modules',
+      ...name.split('/'),
+      'package.json',
+    );
     return !existsSync(packagePath) && !existsSync(hoistedPath);
   });
   if (missing.length > 0) {

@@ -421,13 +421,16 @@
   gap: 8px;
   min-width: 0;
 }
-.ov-wiki-dashboard__file-name .arco-ellipsis {
+.ov-wiki-dashboard__file-name-text {
   flex: 1;
   min-width: 0;
   max-width: 100%;
   margin: 0;
+  overflow: hidden;
   color: inherit;
   font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .ov-wiki-dashboard__file-uri {
   min-width: 0;

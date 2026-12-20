@@ -72,7 +72,7 @@
     var(--ov-ui-primary-light-default)
   );
 }
-.ov-wiki-dashboard__severity-menu .ov-select__option:is(:hover,:focus) {
+.ov-wiki-dashboard__severity-menu .ov-select__option:is(:hover, :focus) {
   background: var(--ov-ui-color-bg-5, var(--ov-ui-bg-5-default));
 }
 .ov-wiki-dashboard__severity-menu .ov-select__option:focus-visible {

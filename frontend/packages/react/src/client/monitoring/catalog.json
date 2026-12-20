@@ -94,9 +94,7 @@
     "name": "file_preview_viewer_load_ready",
     "owner": "FilePreview",
     "profile": "CodeReady",
-    "region": [
-      "viewer-loader"
-    ],
+    "region": ["viewer-loader"],
     "zh": "当前加载尝试取得可用的预览渲染器代码导出；耗时从调用 import 到导出可用，不代表内容呈现。",
     "en": "The current import attempt yields usable preview viewer code exports; time from import invocation to usable exports, excluding content rendering.",
     "ts": "CodeReady"
@@ -106,9 +104,7 @@
     "name": "file_preview_viewer_load_fail",
     "owner": "FilePreview",
     "profile": "CodeFault",
-    "region": [
-      "viewer-loader"
-    ],
+    "region": ["viewer-loader"],
     "zh": "当前预览渲染器代码加载拒绝或缺少所需导出；后续错误边界沿用该 incident，不再另立故障。",
     "en": "The current preview viewer code load rejects or lacks the required export; a later boundary capture reuses this incident.",
     "ts": "CodeFault"
@@ -118,9 +114,7 @@
     "name": "file_preview_editor_load_ready",
     "owner": "FilePreview",
     "profile": "CodeReady",
-    "region": [
-      "editor-loader"
-    ],
+    "region": ["editor-loader"],
     "zh": "当前加载尝试取得可用的代码编辑器代码导出；耗时从调用 import 到导出可用，不代表内容呈现。",
     "en": "The current import attempt yields usable code editor code exports; time from import invocation to usable exports, excluding content rendering.",
     "ts": "CodeReady"
@@ -130,9 +124,7 @@
     "name": "file_preview_editor_load_fail",
     "owner": "FilePreview",
     "profile": "CodeFault",
-    "region": [
-      "editor-loader"
-    ],
+    "region": ["editor-loader"],
     "zh": "当前代码编辑器代码加载拒绝或缺少所需导出；后续错误边界沿用该 incident，不再另立故障。",
     "en": "The current code editor code load rejects or lacks the required export; a later boundary capture reuses this incident.",
     "ts": "CodeFault"
@@ -142,9 +134,7 @@
     "name": "viking_bot_composer_load_ready",
     "owner": "VikingBot",
     "profile": "CodeReady",
-    "region": [
-      "composer"
-    ],
+    "region": ["composer"],
     "zh": "当前加载尝试取得可用的输入器代码导出；耗时从调用 import 到导出可用，不代表内容呈现。",
     "en": "The current import attempt yields usable composer code exports; time from import invocation to usable exports, excluding content rendering.",
     "ts": "CodeReady"
@@ -154,9 +144,7 @@
     "name": "viking_bot_composer_load_fail",
     "owner": "VikingBot",
     "profile": "CodeFault",
-    "region": [
-      "composer"
-    ],
+    "region": ["composer"],
     "zh": "当前输入器代码加载拒绝或缺少所需导出；后续错误边界沿用该 incident，不再另立故障。",
     "en": "The current composer code load rejects or lacks the required export; a later boundary capture reuses this incident.",
     "ts": "CodeFault"
@@ -166,9 +154,7 @@
     "name": "viking_bot_message_list_load_ready",
     "owner": "VikingBot",
     "profile": "CodeReady",
-    "region": [
-      "message-list"
-    ],
+    "region": ["message-list"],
     "zh": "当前加载尝试取得可用的消息列表代码导出；耗时从调用 import 到导出可用，不代表内容呈现。",
     "en": "The current import attempt yields usable message list code exports; time from import invocation to usable exports, excluding content rendering.",
     "ts": "CodeReady"
@@ -178,9 +164,7 @@
     "name": "viking_bot_message_list_load_fail",
     "owner": "VikingBot",
     "profile": "CodeFault",
-    "region": [
-      "message-list"
-    ],
+    "region": ["message-list"],
     "zh": "当前消息列表代码加载拒绝或缺少所需导出；后续错误边界沿用该 incident，不再另立故障。",
     "en": "The current message list code load rejects or lacks the required export; a later boundary capture reuses this incident.",
     "ts": "CodeFault"
@@ -190,9 +174,7 @@
     "name": "file_preview_image_load_ready",
     "owner": "FilePreview",
     "profile": "MediaReady",
-    "region": [
-      "image"
-    ],
+    "region": ["image"],
     "zh": "当前正文图片可用（load）；从为当前资源绑定 src 计时。缓存命中仍须确认当前元素有效。",
     "en": "The active inline preview image is available (load). Time from assigning the active source; verify cached element readiness.",
     "ts": "MediaReady"
@@ -202,9 +184,7 @@
     "name": "file_preview_image_load_fail",
     "owner": "FilePreview",
     "profile": "MediaFault",
-    "region": [
-      "image"
-    ],
+    "region": ["image"],
     "zh": "当前正文图片元素触发 error；关闭的大图弹窗、过渡后台层和过期资源不报；不据此推断 HTTP 状态。",
     "en": "The active inline preview image element reports an error. Exclude closed dialogs, background transition layers and stale sources; do not infer HTTP status.",
     "ts": "MediaFault"
@@ -214,9 +194,7 @@
     "name": "file_preview_video_metadata_load_ready",
     "owner": "FilePreview",
     "profile": "MediaReady",
-    "region": [
-      "video"
-    ],
+    "region": ["video"],
     "zh": "当前视频元数据可用（loadedmetadata）；从为当前资源绑定 src 计时。缓存命中仍须确认当前元素有效；视频不代表可连续播放。",
     "en": "The active video metadata is available (loadedmetadata). Time from assigning the active source; verify cached element readiness. Video metadata does not establish continuous playback readiness.",
     "ts": "MediaReady"
@@ -226,9 +204,7 @@
     "name": "file_preview_video_metadata_load_fail",
     "owner": "FilePreview",
     "profile": "MediaFault",
-    "region": [
-      "video"
-    ],
+    "region": ["video"],
     "zh": "当前视频元数据元素触发 error；关闭的大图弹窗、过渡后台层和过期资源不报；不据此推断 HTTP 状态。",
     "en": "The active video metadata element reports an error. Exclude closed dialogs, background transition layers and stale sources; do not infer HTTP status.",
     "ts": "MediaFault"
@@ -238,9 +214,7 @@
     "name": "file_preview_image_dialog_ready",
     "owner": "FilePreview",
     "profile": "MediaReady",
-    "region": [
-      "image-dialog"
-    ],
+    "region": ["image-dialog"],
     "zh": "当前大图弹窗图片可用（complete && naturalWidth > 0）；从打开弹窗计时。缓存命中仍须确认当前元素有效；视频不代表可连续播放。",
     "en": "The active dialog image is available (complete && naturalWidth > 0). Time from dialog activation; verify cached element readiness. Video metadata does not establish continuous playback readiness.",
     "ts": "MediaReady"
@@ -250,9 +224,7 @@
     "name": "file_preview_image_dialog_fail",
     "owner": "FilePreview",
     "profile": "MediaFault",
-    "region": [
-      "image-dialog"
-    ],
+    "region": ["image-dialog"],
     "zh": "当前大图弹窗图片元素触发 error；关闭的大图弹窗、过渡后台层和过期资源不报；不据此推断 HTTP 状态。",
     "en": "The active dialog image element reports an error. Exclude closed dialogs, background transition layers and stale sources; do not infer HTTP status.",
     "ts": "MediaFault"
@@ -352,9 +324,7 @@
     "name": "file_browser_directory_load_ready",
     "owner": "FileBrowser",
     "profile": "DirectoryReady",
-    "region": [
-      "directory"
-    ],
+    "region": ["directory"],
     "zh": "首轮或展开目录就绪；从实际发起目录加载，到当前目录结果规范化完成，首批行或空目录状态提交到对应 FileTree。",
     "en": "Initial or expanded directory is ready; measure from when a real directory load begins until the current directory is normalized and its first rows or empty state commit to the matching FileTree.",
     "ts": "DirectoryReady"
@@ -364,9 +334,7 @@
     "name": "file_browser_directory_load_fail",
     "owner": "FileBrowser",
     "profile": "OperationFault",
-    "region": [
-      "directory"
-    ],
+    "region": ["directory"],
     "zh": "首轮或展开目录在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Initial or expanded directory has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -376,9 +344,7 @@
     "name": "file_browser_preview_load_ready",
     "owner": "FileBrowser",
     "profile": "PreviewReady",
-    "region": [
-      "preview"
-    ],
+    "region": ["preview"],
     "zh": "资源预览就绪；从接受一次资源打开操作，到目标正文获取完成且前台 FilePreview 内容就绪。",
     "en": "Resource preview is ready; measure from when a resource-open operation is accepted until content is fetched and the foreground FilePreview is ready.",
     "ts": "PreviewReady"
@@ -388,9 +354,7 @@
     "name": "file_browser_preview_load_fail",
     "owner": "FileBrowser",
     "profile": "OperationFault",
-    "region": [
-      "preview"
-    ],
+    "region": ["preview"],
     "zh": "资源预览在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Resource preview has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -400,9 +364,7 @@
     "name": "file_browser_search_find_ready",
     "owner": "FileBrowser",
     "profile": "SearchReady",
-    "region": [
-      "search"
-    ],
+    "region": ["search"],
     "zh": "find 检索就绪；从发起 find 查询，到当前 find 结果规范化并提交，零结果有效。",
     "en": "Find search is ready; measure from when a find query starts until current find results normalize and commit; zero results are valid.",
     "ts": "SearchReady"
@@ -412,9 +374,7 @@
     "name": "file_browser_search_find_fail",
     "owner": "FileBrowser",
     "profile": "OperationFault",
-    "region": [
-      "search"
-    ],
+    "region": ["search"],
     "zh": "find 检索在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Find search has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -424,9 +384,7 @@
     "name": "file_browser_search_query_ready",
     "owner": "FileBrowser",
     "profile": "SearchReady",
-    "region": [
-      "search"
-    ],
+    "region": ["search"],
     "zh": "上下文检索就绪；从发起 search/query 查询，到当前上下文检索结果规范化并提交。",
     "en": "Contextual search is ready; measure from when a contextual query starts until current contextual search results normalize and commit.",
     "ts": "SearchReady"
@@ -436,9 +394,7 @@
     "name": "file_browser_search_query_fail",
     "owner": "FileBrowser",
     "profile": "OperationFault",
-    "region": [
-      "search"
-    ],
+    "region": ["search"],
     "zh": "上下文检索在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Contextual search has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -448,9 +404,7 @@
     "name": "file_browser_search_grep_ready",
     "owner": "FileBrowser",
     "profile": "SearchReady",
-    "region": [
-      "search"
-    ],
+    "region": ["search"],
     "zh": "grep 检索就绪；从发起 grep 查询，到当前 grep 结果规范化并提交。",
     "en": "Grep search is ready; measure from when a grep query starts until current grep results normalize and commit.",
     "ts": "SearchReady"
@@ -460,9 +414,7 @@
     "name": "file_browser_search_grep_fail",
     "owner": "FileBrowser",
     "profile": "OperationFault",
-    "region": [
-      "search"
-    ],
+    "region": ["search"],
     "zh": "grep 检索在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Grep search has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -472,9 +424,7 @@
     "name": "file_browser_search_glob_ready",
     "owner": "FileBrowser",
     "profile": "SearchReady",
-    "region": [
-      "search"
-    ],
+    "region": ["search"],
     "zh": "glob 检索就绪；从发起 glob 查询，到当前 glob 匹配结果规范化并提交。",
     "en": "Glob search is ready; measure from when a glob query starts until current glob matches normalize and commit.",
     "ts": "SearchReady"
@@ -484,9 +434,7 @@
     "name": "file_browser_search_glob_fail",
     "owner": "FileBrowser",
     "profile": "OperationFault",
-    "region": [
-      "search"
-    ],
+    "region": ["search"],
     "zh": "glob 检索在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Glob search has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -496,9 +444,7 @@
     "name": "file_browser_wiki_dashboard_load_ready",
     "owner": "FileBrowser",
     "profile": "DashboardReady",
-    "region": [
-      "wiki-dashboard"
-    ],
+    "region": ["wiki-dashboard"],
     "zh": "Wiki 看板就绪；从发起当前 Wiki 看板取数，到读取、既有格式检查与看板提交完成。",
     "en": "Wiki dashboard is ready; measure from when the current Wiki dashboard query starts until reads, existing format checks and dashboard commit finish.",
     "ts": "DashboardReady"
@@ -508,9 +454,7 @@
     "name": "file_browser_wiki_dashboard_load_fail",
     "owner": "FileBrowser",
     "profile": "OperationFault",
-    "region": [
-      "wiki-dashboard"
-    ],
+    "region": ["wiki-dashboard"],
     "zh": "Wiki 看板在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Wiki dashboard has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -520,9 +464,7 @@
     "name": "file_browser_experience_dashboard_load_ready",
     "owner": "FileBrowser",
     "profile": "DashboardReady",
-    "region": [
-      "experience-dashboard"
-    ],
+    "region": ["experience-dashboard"],
     "zh": "经验看板就绪；从发起当前经验看板取数，到目录或单经验结果及统计提交完成。",
     "en": "Experience dashboard is ready; measure from when the current experience dashboard query starts until directory or individual-experience results and statistics commit.",
     "ts": "DashboardReady"
@@ -532,9 +474,7 @@
     "name": "file_browser_experience_dashboard_load_fail",
     "owner": "FileBrowser",
     "profile": "OperationFault",
-    "region": [
-      "experience-dashboard"
-    ],
+    "region": ["experience-dashboard"],
     "zh": "经验看板在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Experience dashboard has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -544,9 +484,7 @@
     "name": "file_browser_experience_trajectory_load_ready",
     "owner": "FileBrowser",
     "profile": "TrajectoryReady",
-    "region": [
-      "trajectory"
-    ],
+    "region": ["trajectory"],
     "zh": "经验轨迹就绪；从发起所选经验的轨迹取数，到轨迹规范化并提交到当前轨迹视图。",
     "en": "Experience trajectory is ready; measure from when the selected experience trajectory query starts until the trajectory normalizes and commits to the current trajectory view.",
     "ts": "TrajectoryReady"
@@ -556,9 +494,7 @@
     "name": "file_browser_experience_trajectory_load_fail",
     "owner": "FileBrowser",
     "profile": "OperationFault",
-    "region": [
-      "trajectory"
-    ],
+    "region": ["trajectory"],
     "zh": "经验轨迹在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Experience trajectory has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -568,9 +504,7 @@
     "name": "console_session_list_load_ready",
     "owner": "Console",
     "profile": "SessionListReady",
-    "region": [
-      "sessions"
-    ],
+    "region": ["sessions"],
     "zh": "会话列表就绪；从发起列表加载，到当前会话列表或空列表提交完成。",
     "en": "Session list is ready; measure from when session listing starts until the current session list or empty state commits.",
     "ts": "SessionListReady"
@@ -580,9 +514,7 @@
     "name": "console_session_list_load_fail",
     "owner": "Console",
     "profile": "OperationFault",
-    "region": [
-      "sessions"
-    ],
+    "region": ["sessions"],
     "zh": "会话列表在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Session list has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -592,9 +524,7 @@
     "name": "console_session_create_success",
     "owner": "Console",
     "profile": "SessionReady",
-    "region": [
-      "sessions"
-    ],
+    "region": ["sessions"],
     "zh": "会话创建完成；从内部创建会话调用开始，到按服务契约确认创建成功并安装当前会话身份，不等待后续刷新。",
     "en": "Session creation completes; measure from when the internal session-create call starts until creation succeeds under the service contract and current session identity is installed; no later refresh is required.",
     "ts": "SessionReady"
@@ -604,9 +534,7 @@
     "name": "console_session_create_fail",
     "owner": "Console",
     "profile": "OperationFault",
-    "region": [
-      "sessions"
-    ],
+    "region": ["sessions"],
     "zh": "会话创建在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Session creation has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -616,9 +544,7 @@
     "name": "console_session_history_load_ready",
     "owner": "Console",
     "profile": "HistoryReady",
-    "region": [
-      "sessions"
-    ],
+    "region": ["sessions"],
     "zh": "会话历史就绪；从接受会话切换并开始加载历史，到当前会话历史转换并提交完成。",
     "en": "Session history is ready; measure from when a session switch starts history loading until the current session history normalizes and commits.",
     "ts": "HistoryReady"
@@ -628,9 +554,7 @@
     "name": "console_session_history_load_fail",
     "owner": "Console",
     "profile": "OperationFault",
-    "region": [
-      "sessions"
-    ],
+    "region": ["sessions"],
     "zh": "会话历史在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Session history has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -640,9 +564,7 @@
     "name": "console_session_delete_success",
     "owner": "Console",
     "profile": "SessionReady",
-    "region": [
-      "sessions"
-    ],
+    "region": ["sessions"],
     "zh": "会话删除完成；从内部删除会话调用开始，到服务按契约返回成功且本地列表处理完成，不因后续刷新失败改判。",
     "en": "Session deletion completes; measure from when the internal session-delete call starts until deletion succeeds under the service contract and local list handling finishes; later refresh errors do not reverse success.",
     "ts": "SessionReady"
@@ -652,9 +574,7 @@
     "name": "console_session_delete_fail",
     "owner": "Console",
     "profile": "OperationFault",
-    "region": [
-      "sessions"
-    ],
+    "region": ["sessions"],
     "zh": "会话删除在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Session deletion has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -664,9 +584,7 @@
     "name": "scope_cascade_libraries_load_ready",
     "owner": "ScopeCascade",
     "profile": "OptionsReady",
-    "region": [
-      "libraries"
-    ],
+    "region": ["libraries"],
     "zh": "库选项就绪；从调用 loadLibraries，到当前祖先作用域下的库选项或空选项提交完成。",
     "en": "Library options is ready; measure from when loadLibraries is invoked until library options or an empty list commit for the current ancestor scope.",
     "ts": "OptionsReady"
@@ -676,9 +594,7 @@
     "name": "scope_cascade_libraries_load_fail",
     "owner": "ScopeCascade",
     "profile": "OperationFault",
-    "region": [
-      "libraries"
-    ],
+    "region": ["libraries"],
     "zh": "库选项在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Library options has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -688,9 +604,7 @@
     "name": "scope_cascade_spaces_load_ready",
     "owner": "ScopeCascade",
     "profile": "OptionsReady",
-    "region": [
-      "spaces"
-    ],
+    "region": ["spaces"],
     "zh": "空间选项就绪；从调用 loadSpaces，到当前库下的空间选项或空选项提交完成。",
     "en": "Space options is ready; measure from when loadSpaces is invoked until space options or an empty list commit for the current library.",
     "ts": "OptionsReady"
@@ -700,9 +614,7 @@
     "name": "scope_cascade_spaces_load_fail",
     "owner": "ScopeCascade",
     "profile": "OperationFault",
-    "region": [
-      "spaces"
-    ],
+    "region": ["spaces"],
     "zh": "空间选项在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Space options has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -712,9 +624,7 @@
     "name": "scope_cascade_users_load_ready",
     "owner": "ScopeCascade",
     "profile": "OptionsReady",
-    "region": [
-      "users"
-    ],
+    "region": ["users"],
     "zh": "用户选项就绪；从调用 loadUsers，到当前库和空间下的用户选项或空选项提交完成。",
     "en": "User options is ready; measure from when loadUsers is invoked until user options or an empty list commit for the current library and space.",
     "ts": "OptionsReady"
@@ -724,9 +634,7 @@
     "name": "scope_cascade_users_load_fail",
     "owner": "ScopeCascade",
     "profile": "OperationFault",
-    "region": [
-      "users"
-    ],
+    "region": ["users"],
     "zh": "用户选项在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "User options has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -736,10 +644,7 @@
     "name": "file_preview_content_prepare_ready",
     "owner": "FilePreview",
     "profile": "ContentReady",
-    "region": [
-      "content",
-      "source"
-    ],
+    "region": ["content", "source"],
     "zh": "前台预览内容准备就绪；从当前有效来源进入正文渲染路径，到当前前台层收到明确 ready 且加载遮罩结束；空文件可就绪，错误、unsupported、cleanup 均不算。",
     "en": "Foreground preview content preparation is ready; measure from when the current valid source enters content rendering until the foreground layer explicitly becomes ready and its loading overlay ends; empty files qualify, errors, unsupported states and cleanup do not.",
     "ts": "ContentReady"
@@ -749,10 +654,7 @@
     "name": "file_preview_content_prepare_fail",
     "owner": "FilePreview",
     "profile": "OperationFault",
-    "region": [
-      "content",
-      "source"
-    ],
+    "region": ["content", "source"],
     "zh": "前台预览内容准备在上述尝试中发生可观察的非取消失败；已有底层故障时沿用 incident 和 causeEventId；纯展示宿主 error props 不另立故障。",
     "en": "Foreground preview content preparation has an observable non-cancellation failure in that attempt; reuse the underlying incident and causeEventId. Merely displaying host error props does not create an incident.",
     "ts": "OperationFault"
@@ -762,9 +664,7 @@
     "name": "console_chat_first_content_ready",
     "owner": "Console",
     "profile": "FirstContentReady",
-    "region": [
-      "chat"
-    ],
+    "region": ["chat"],
     "zh": "从接受发送到收到并转换首段非空 text/reasoning/tool 内容；complete 携带首段正文也算。每次回复最多一次，不等于浏览器 paint。",
     "en": "Time from accepted send to the first normalized nonempty text/reasoning/tool content, including first content carried by complete. Once per reply; not browser paint.",
     "ts": "FirstContentReady"
@@ -774,9 +674,7 @@
     "name": "console_chat_reply_complete",
     "owner": "Console",
     "profile": "ReplyReady",
-    "region": [
-      "chat"
-    ],
+    "region": ["chat"],
     "zh": "收到协议终态 complete 并合并回复完成；从接受发送计时。成功持久化不是前置条件；正常空回复不伪造首内容样本。",
     "en": "A protocol complete terminal is received and the reply is reconciled. Time from accepted send; persistence is independent and empty replies do not fabricate a first-content sample.",
     "ts": "ReplyReady"
@@ -786,9 +684,7 @@
     "name": "console_chat_reply_fail",
     "owner": "Console",
     "profile": "ReplyFault",
-    "region": [
-      "chat"
-    ],
+    "region": ["chat"],
     "zh": "会话准备、事件转换或回复协议失败，包括 EOF 先于终态；已有传输故障时仅关联传播。主动取消和 interrupted 排除。",
     "en": "Session preparation, event conversion or reply protocol fails, including EOF before a terminal. Link existing transport incidents. Exclude deliberate cancellation and interrupted terminals.",
     "ts": "ReplyFault"
@@ -798,9 +694,7 @@
     "name": "console_chat_history_save_fail",
     "owner": "Console",
     "profile": "PersistenceFault",
-    "region": [
-      "persistence"
-    ],
+    "region": ["persistence"],
     "zh": "库本来会捕获的历史持久化失败；回复已完成仍保持完成。宿主接管的未知持久化不推断。",
     "en": "History persistence fails at a library-observed persistence boundary. A completed reply stays complete. Do not infer failures inside opaque host persistence.",
     "ts": "PersistenceFault"

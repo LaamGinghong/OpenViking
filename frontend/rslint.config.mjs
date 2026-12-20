@@ -58,6 +58,11 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
+    files: ['**/*.cjs'],
+    languageOptions: { globals: globals.node },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     files: [
       'packages/react/src/{components,modules}/**/types.ts',
       'packages/react/src/{client/provider,theme/theme-provider,icons/index,icons/viking-bot-icons}.tsx',

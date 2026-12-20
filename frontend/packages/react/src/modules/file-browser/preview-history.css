@@ -781,9 +781,7 @@
 .ov-file-history__file-navigation .ov-select__value::after {
   display: none;
 }
-.ov-file-history__file-navigation
-  .ov-select__value
-  > .ov-middle-ellipsis-path {
+.ov-file-history__file-navigation .ov-select__value > .ov-middle-ellipsis-path {
   inline-size: 100%;
 }
 .ov-file-history__directory-comparison .ov-file-history__comparison-control {

@@ -144,35 +144,35 @@ import '@openviking/react/components/viking-bot/interaction/style.css';
 <Tabs>
 <Tab label="Props">
 
-| 参数                | 说明                                                                                                                           | 类型                                                  | 默认值 |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- | ------ |
-| ref                 | 内置输入器命令句柄                                                                                                             | `RefObject<VikingBotComposerRef \| null>`             | -      |
-| messages            | 当前会话的消息                                                                                                                 | `readonly VikingBotMessage[]`                         | 必填   |
-| streaming           | 正在回复的片段。仅服务能停止时提供 `onCancel`                                                                                  | `VikingBotStreamingState & { onCancel?: () => void }` | -      |
-| sessions            | 可选会话操作。省略 items 后保留会话标识与新建入口。                                                                            | `VikingBotSessions`                                   | -      |
-| interaction         | 待确认的问题，设置后替代输入区                                                                                                 | `VikingBotInteractionProps`                           | -      |
-| onSend              | 本地模式下，正常返回或 Promise 完成后清空已发送文本。抛错或拒绝时保留草稿并提示。等待期间可继续编辑，新输入不会被旧结果清除。  | `(draft: VikingBotDraft) => void \| Promise<void>`    | -      |
-| onOpenUri           | 打开消息中的资源、定位当前会话或打开输入区的引用标签时触发，参数为资源 URI                                                     | `(uri: string) => void`                               | -      |
-| onCopy              | 接管复制，包括会话标识和日期排查信息；省略时用户消息使用内置复制，助手回复不显示复制按钮                                       | `(text: string) => void \| Promise<void>`             | -      |
-| onMessageAction     | 点击消息上的动作按钮时触发                                                                                                     | `(messageId: string, actionKey: string) => void`      | -      |
-| slots               |会话区域和错误展示，详细字段见「插槽」Tab| `VikingBotSlots`                                      | -      |
-| labels              | 覆盖界面文案，全部键见 `VikingBotLabels`                                                                                       | `VikingBotLabels`                                     | -      |
-| className、style    | 根元素外观与布局，支持无障碍、焦点与键盘属性                                                                                   | HTML 属性                                             | -      |
+| 参数             | 说明                                                                                                                          | 类型                                                  | 默认值 |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------ |
+| ref              | 内置输入器命令句柄                                                                                                            | `RefObject<VikingBotComposerRef \| null>`             | -      |
+| messages         | 当前会话的消息                                                                                                                | `readonly VikingBotMessage[]`                         | 必填   |
+| streaming        | 正在回复的片段。仅服务能停止时提供 `onCancel`                                                                                 | `VikingBotStreamingState & { onCancel?: () => void }` | -      |
+| sessions         | 可选会话操作。省略 items 后保留会话标识与新建入口。                                                                           | `VikingBotSessions`                                   | -      |
+| interaction      | 待确认的问题，设置后替代输入区                                                                                                | `VikingBotInteractionProps`                           | -      |
+| onSend           | 本地模式下，正常返回或 Promise 完成后清空已发送文本。抛错或拒绝时保留草稿并提示。等待期间可继续编辑，新输入不会被旧结果清除。 | `(draft: VikingBotDraft) => void \| Promise<void>`    | -      |
+| onOpenUri        | 打开消息中的资源、定位当前会话或打开输入区的引用标签时触发，参数为资源 URI                                                    | `(uri: string) => void`                               | -      |
+| onCopy           | 接管复制，包括会话标识和日期排查信息；省略时用户消息使用内置复制，助手回复不显示复制按钮                                      | `(text: string) => void \| Promise<void>`             | -      |
+| onMessageAction  | 点击消息上的动作按钮时触发                                                                                                    | `(messageId: string, actionKey: string) => void`      | -      |
+| slots            | 会话区域和错误展示，详细字段见「插槽」Tab                                                                                     | `VikingBotSlots`                                      | -      |
+| labels           | 覆盖界面文案，全部键见 `VikingBotLabels`                                                                                      | `VikingBotLabels`                                     | -      |
+| className、style | 根元素外观与布局，支持无障碍、焦点与键盘属性                                                                                  | HTML 属性                                             | -      |
 
 </Tab>
 <Tab label="插槽">
 
 **VikingBot slots**
 
-| 字段 | 说明 | 类型 | 默认值 |
-| ---- | ---- | ---- | ---- |
-| message       | 替换单条消息                                                                                                                   | `ComponentType<{ message: VikingBotMessage }>`        | -      |
-| header        | 替换头部，内置的会话操作区不再显示；`null` 时不显示头部                                                                        | `ReactNode`                                           | -      |
-| headerActions | 头部会话操作区里的额外控件；设置了 `header` 时不显示                                                                           | `ReactNode`                                           | -      |
-| footer        | 显示在消息区和输入区之间的内容                                                                                                 | `ReactNode`                                           | -      |
-| emptyState    | 没有消息和流式内容时显示的内容；省略时显示欢迎区（文案为 `labels.welcomeTitle`、`labels.welcomeDescription`），`null` 时不显示 | `ReactNode`                                           | -      |
-| messageList   | 替换消息区，包含空态；`null` 时不显示                                                                                          | `ReactNode`                                           | -      |
-| composer      | 由宿主完全接管输入和发送。内置问答期间输入区隐藏                                                                               | `ReactNode`                                           | -      |
+| 字段          | 说明                                                                                                                           | 类型                                           | 默认值 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ------ |
+| message       | 替换单条消息                                                                                                                   | `ComponentType<{ message: VikingBotMessage }>` | -      |
+| header        | 替换头部，内置的会话操作区不再显示；`null` 时不显示头部                                                                        | `ReactNode`                                    | -      |
+| headerActions | 头部会话操作区里的额外控件；设置了 `header` 时不显示                                                                           | `ReactNode`                                    | -      |
+| footer        | 显示在消息区和输入区之间的内容                                                                                                 | `ReactNode`                                    | -      |
+| emptyState    | 没有消息和流式内容时显示的内容；省略时显示欢迎区（文案为 `labels.welcomeTitle`、`labels.welcomeDescription`），`null` 时不显示 | `ReactNode`                                    | -      |
+| messageList   | 替换消息区，包含空态；`null` 时不显示                                                                                          | `ReactNode`                                    | -      |
+| composer      | 由宿主完全接管输入和发送。内置问答期间输入区隐藏                                                                               | `ReactNode`                                    | -      |
 
 </Tab>
 </Tabs>
@@ -550,21 +550,21 @@ import '@openviking/react/components/viking-bot/interaction/style.css';
 <Tabs>
 <Tab label="Props">
 
-| 参数          | 说明                                                        | 类型                                                                                                                      | 默认值   |
-| ------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------- |
-| label         | 替换字段标签                                                | `ReactNode`                                                                                                               | 内置标签 |
-| description   | 替换字段说明                                                | `ReactNode`                                                                                                               | 内置说明 |
-| validate      | 返回错误提示阻止提交，返回空值通过；`answer` 为当前完整答案 | `(value: Value, answer: VikingBotInteractionAnswer, context: { signal: AbortSignal }) => ReactNode \| Promise<ReactNode>` | -        |
-| slots | 自定义渲染，详细字段见「插槽」Tab | `VikingBotInteractionField<Value>['slots']` | - |
+| 参数        | 说明                                                        | 类型                                                                                                                      | 默认值   |
+| ----------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------- |
+| label       | 替换字段标签                                                | `ReactNode`                                                                                                               | 内置标签 |
+| description | 替换字段说明                                                | `ReactNode`                                                                                                               | 内置说明 |
+| validate    | 返回错误提示阻止提交，返回空值通过；`answer` 为当前完整答案 | `(value: Value, answer: VikingBotInteractionAnswer, context: { signal: AbortSignal }) => ReactNode \| Promise<ReactNode>` | -        |
+| slots       | 自定义渲染，详细字段见「插槽」Tab                           | `VikingBotInteractionField<Value>['slots']`                                                                               | -        |
 
 </Tab>
 <Tab label="插槽">
 
 **VikingBotInteractionField slots**
 
-| 字段 | 说明 | 类型 | 默认值 |
-| ---- | ---- | ---- | ---- |
-| control | 自定义输入控件                                              | `ComponentType<VikingBotInteractionControlSlotProps<Value>>`                                                              | -        |
+| 字段    | 说明           | 类型                                                         | 默认值 |
+| ------- | -------------- | ------------------------------------------------------------ | ------ |
+| control | 自定义输入控件 | `ComponentType<VikingBotInteractionControlSlotProps<Value>>` | -      |
 
 </Tab>
 </Tabs>
@@ -641,20 +641,20 @@ import '@openviking/react/components/viking-bot/interaction/style.css';
 <Tabs>
 <Tab label="Props">
 
-| 参数          | 说明                                                          | 类型                                                  | 默认值 |
-| ------------- | ------------------------------------------------------------- | ----------------------------------------------------- | ------ |
-| kind          | 问题类型                                                      | `'custom'`                                            | 必填   |
-| question      | 问题文案；`custom` 由 `render` 自行绘制全部内容，不显示该字段 | `ReactNode`                                           | -      |
-| slots | 自定义问题正文插槽，详细字段见「插槽」Tab | `{ content: ComponentType<VikingBotInteractionContentSlotProps> }` | - |
+| 参数     | 说明                                                          | 类型                                                               | 默认值 |
+| -------- | ------------------------------------------------------------- | ------------------------------------------------------------------ | ------ |
+| kind     | 问题类型                                                      | `'custom'`                                                         | 必填   |
+| question | 问题文案；`custom` 由 `render` 自行绘制全部内容，不显示该字段 | `ReactNode`                                                        | -      |
+| slots    | 自定义问题正文插槽，详细字段见「插槽」Tab                     | `{ content: ComponentType<VikingBotInteractionContentSlotProps> }` | -      |
 
 </Tab>
 <Tab label="插槽">
 
 **VikingBotInteractionRequest custom slot**
 
-| 字段 | 说明 | 类型 | 默认值 |
-| ---- | ---- | ---- | ---- |
-| content | 自定义问题正文                                                | `ComponentType<VikingBotInteractionContentSlotProps>` | -      |
+| 字段    | 说明           | 类型                                                  | 默认值 |
+| ------- | -------------- | ----------------------------------------------------- | ------ |
+| content | 自定义问题正文 | `ComponentType<VikingBotInteractionContentSlotProps>` | -      |
 
 </Tab>
 </Tabs>
@@ -666,29 +666,29 @@ import '@openviking/react/components/viking-bot/interaction/style.css';
 <Tabs>
 <Tab label="Props">
 
-| 参数                  | 说明                                                                    | 类型                                      | 默认值       |
-| --------------------- | ----------------------------------------------------------------------- | ----------------------------------------- | ------------ |
-| rows                  | 目录树的可见行，文件行不显示，见 [FileTreeRow](./file-tree#filetreerow) | `readonly FileTreeRow[]`                  | 必填         |
-| operations            | 目录的执行能力，见下表                                                  | `VikingBotInteractionDirectoryOperations` | -            |
-| query                 | 与 `onQueryChange` 一起提供的受控搜索词                                 | `string`                                  | `''`         |
-| onQueryChange         | 输入搜索词时通知宿主；未提供时搜索框禁用                                | `(query: string) => void`                 | -            |
-| treeLoading           | 首次加载时显示整树占位，已有数据刷新用独立状态。                        | `boolean`                                 | false        |
-| loading               | 搜索或刷新等待状态                                                      | `boolean`                                 | `false`      |
-| error                 | 加载错误，保留已有行并允许重试                                          | `ReactNode`                               | -            |
-| permission            | 宿主提供当前草稿的权限状态                                              | `VikingBotInteractionDirectoryPermission` | -            |
-| onSelectionChange     | 草稿目录变化时触发，由宿主读取权限                                      | `(uri: string) => void`                   | -            |
-| slots | 自定义渲染，详细字段见「插槽」Tab | `VikingBotInteractionDirectoryPicker['slots']` | - |
+| 参数              | 说明                                                                    | 类型                                           | 默认值  |
+| ----------------- | ----------------------------------------------------------------------- | ---------------------------------------------- | ------- |
+| rows              | 目录树的可见行，文件行不显示，见 [FileTreeRow](./file-tree#filetreerow) | `readonly FileTreeRow[]`                       | 必填    |
+| operations        | 目录的执行能力，见下表                                                  | `VikingBotInteractionDirectoryOperations`      | -       |
+| query             | 与 `onQueryChange` 一起提供的受控搜索词                                 | `string`                                       | `''`    |
+| onQueryChange     | 输入搜索词时通知宿主；未提供时搜索框禁用                                | `(query: string) => void`                      | -       |
+| treeLoading       | 首次加载时显示整树占位，已有数据刷新用独立状态。                        | `boolean`                                      | false   |
+| loading           | 搜索或刷新等待状态                                                      | `boolean`                                      | `false` |
+| error             | 加载错误，保留已有行并允许重试                                          | `ReactNode`                                    | -       |
+| permission        | 宿主提供当前草稿的权限状态                                              | `VikingBotInteractionDirectoryPermission`      | -       |
+| onSelectionChange | 草稿目录变化时触发，由宿主读取权限                                      | `(uri: string) => void`                        | -       |
+| slots             | 自定义渲染，详细字段见「插槽」Tab                                       | `VikingBotInteractionDirectoryPicker['slots']` | -       |
 
 </Tab>
 <Tab label="插槽">
 
 **VikingBotInteractionDirectoryPicker slots**
 
-| 字段 | 说明 | 类型 | 默认值 |
-| ---- | ---- | ---- | ---- |
-| loadingFallback | 首次加载内容                                                            | `ReactNode`                               | -            |
-| errorFallback   | 整树错误行的替代内容                                                    | `ReactNode`                               | -            |
-| emptyFallback   | 没有目录时的内容                                                        | `ReactNode`                               | 暂无搜索结果 |
+| 字段            | 说明                 | 类型        | 默认值       |
+| --------------- | -------------------- | ----------- | ------------ |
+| loadingFallback | 首次加载内容         | `ReactNode` | -            |
+| errorFallback   | 整树错误行的替代内容 | `ReactNode` | -            |
+| emptyFallback   | 没有目录时的内容     | `ReactNode` | 暂无搜索结果 |
 
 </Tab>
 </Tabs>

@@ -14,7 +14,9 @@ const retiredOwners = new Set([
   'ScopeSwitcher',
   'WikiDashboard',
 ]);
-const retiredEntries = catalog.filter((entry) => retiredOwners.has(entry.owner));
+const retiredEntries = catalog.filter((entry) =>
+  retiredOwners.has(entry.owner),
+);
 if (retiredEntries.length > 0) {
   throw new Error(
     `Monitoring catalog contains retired component owners: ${retiredEntries

@@ -11,7 +11,7 @@ English / [中文](README_CN.md)
 | `file-browser`         | `FileBrowser`         | `@openviking/react/modules/file-browser`         | Directory tree, search and file preview around one current resource          |
 | `console`              | `Console`             | `@openviking/react/modules/console`              | Conversation (`VikingBot`) and command (`CommandConsole`) modes in one panel |
 | `scope-cascade`        | `ScopeCascade`        | `@openviking/react/modules/scope-cascade`        | Library, space and user selectors that cascade                               |
-| `experience-dashboard` | `ExperienceDashboard` | `@openviking/react/modules/experience-dashboard` | Static lists and service-backed analysis                                |
+| `experience-dashboard` | `ExperienceDashboard` | `@openviking/react/modules/experience-dashboard` | Static lists and service-backed analysis                                     |
 
 Each block also has a stylesheet entry, `@openviking/react/modules/<block>/style.css`, which includes the styles of the components it composes. Usage, props and examples are in the [block docs](../../../../docs/docs/en/modules/index.mdx).
 

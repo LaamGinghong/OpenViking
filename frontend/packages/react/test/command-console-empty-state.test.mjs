@@ -127,7 +127,7 @@ test('a host node replaces the built-in empty state and keeps quick commands out
   const view = await mount({
     commands,
     quickCommands: [{ name: 'ls', value: '' }],
-    emptyState: createElement('p', null, 'Host empty'),
+    slots: { emptyState: createElement('p', null, 'Host empty') },
   });
   try {
     const region = part(view.container, 'empty');
@@ -143,7 +143,7 @@ test('a null empty state hides the region even with quick commands', async () =>
   const view = await mount({
     commands,
     quickCommands: [{ name: 'ls', value: '' }],
-    emptyState: null,
+    slots: { emptyState: null },
   });
   try {
     assert.equal(part(view.container, 'empty'), null);

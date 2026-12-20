@@ -12,7 +12,7 @@ import {
   useState,
 } from 'react';
 import type { SenderProps } from '@openviking/agentic-ui/sender';
-import { FileTree } from '../file-tree/index.js';
+import { InternalFileTree } from '../file-tree/file-tree.js';
 import type { FileTreeHandle } from '../file-tree/index.js';
 import SearchIcon from '../../../../icons/svg/scope-switcher/search.svg?react';
 import type { VikingBotLabels } from './model.js';
@@ -134,7 +134,7 @@ export function ReferencePicker({
           ) : null}
         </div>
       ) : (
-        <FileTree
+        <InternalFileTree
           id={id}
           ref={tree}
           className="ov-viking-bot__reference-results"

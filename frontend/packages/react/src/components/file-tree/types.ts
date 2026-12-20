@@ -1,6 +1,6 @@
 import type { Ref } from 'react';
 import type { RootAttributes } from '../../shared/root-attributes.js';
-import type { HTMLAttributes, ReactNode, RefAttributes } from 'react';
+import type { ReactNode } from 'react';
 
 /**
  * 所有行的公共字段。宿主负责展平行，因此每行都需要 `id` 与 `depth`。
@@ -554,25 +554,6 @@ interface FileTreeBaseProps extends RootAttributes {
    * Whether the initial tree load is pending.
    */
   treeLoading?: boolean;
-
-  /**
-   * 不可选目录行的整行点击切换展开。默认关闭，点击保持忽略；
-   * 引用选择器等需要点击反馈的场景开启。
-   * Toggles expansion when an unselectable directory row is clicked. Off by
-   * default so such clicks stay inert; the reference picker turns it on for
-   * click feedback.
-   */
-  expandOnUnselectableClick?: boolean;
-  /**
-   * 为行元素追加属性。返回的 `className` 会与组件自身的类名合并，
-   * 其余属性覆盖到行元素上，用于一次性高亮、埋点或自定义 `data-*`。
-   * Extra attributes for a row element. The returned `className` is merged with
-   * the component's own classes and the remaining attributes are applied to
-   * the row element, for one-off highlights, analytics or custom `data-*`.
-   */
-  getRowAttributes?: (
-    row: FileTreeRow,
-  ) => HTMLAttributes<HTMLDivElement> & RefAttributes<HTMLDivElement>;
   /** 行内容和状态插槽。Row and state slots. */
   slots?: FileTreeSlots;
   /**

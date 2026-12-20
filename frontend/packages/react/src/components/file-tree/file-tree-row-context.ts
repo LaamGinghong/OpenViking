@@ -1,4 +1,9 @@
-import type { KeyboardEvent, ReactNode } from 'react';
+import type {
+  HTMLAttributes,
+  KeyboardEvent,
+  ReactNode,
+  RefAttributes,
+} from 'react';
 
 import type {
   FileTreeEntryRow,
@@ -7,7 +12,12 @@ import type {
   FileTreeLabels,
   FileTreeLoadMoreRow,
   FileTreeProps,
+  FileTreeRow,
 } from './types.js';
+
+export type FileTreeRowAttributes = (
+  row: FileTreeRow,
+) => HTMLAttributes<HTMLDivElement> & RefAttributes<HTMLDivElement>;
 
 /**
  * 文案的内部形状：标量项都有默认值，嵌套的 `info` 保持可选。
@@ -31,7 +41,7 @@ export interface FileTreeRowContext {
   rowTrailingPosition?: FileTreeProps['rowTrailingPosition'];
   /** 当前展示浮层的行 id。Row whose tooltip is showing. */
   /** 为行追加属性。Extra attributes for a row. */
-  getRowAttributes?: FileTreeProps['getRowAttributes'];
+  getRowAttributes?: FileTreeRowAttributes;
   /** 行尾标记。Row-end marker. */
   renderRowTrailing?: (row: FileTreeEntryRow) => ReactNode;
   /** 悬停浮层内容。Hover content. */

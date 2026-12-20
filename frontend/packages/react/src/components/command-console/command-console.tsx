@@ -18,6 +18,7 @@ function CommandConsoleView(props: CommandConsoleProps) {
     >
       <CommandConsoleContent
         {...contentProps}
+        slots={slots}
         value={draft.value}
         onChange={draft.onChange}
         onSubmit={draft.onSubmit}

@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { ReactElement, Ref } from 'react';
 import { rowSlots } from './file-tree-row-slots.js';
 import { withMonitoring } from '../../shared/monitoring/with-monitoring.js';
 import { useExposure } from '../../shared/analytics/use-exposure.js';
@@ -9,7 +9,10 @@ import { orderContextRoots } from '../../shared/context-tree-root-order.js';
 import { resolveFileTreeLabels } from './file-tree-labels.js';
 import { FileTreeBody } from './file-tree-body.js';
 import { handleRowKeyDown } from './file-tree-keyboard.js';
-import type { FileTreeRowContext } from './file-tree-row-context.js';
+import type {
+  FileTreeRowAttributes,
+  FileTreeRowContext,
+} from './file-tree-row-context.js';
 import type {
   FileTreeComponent,
   FileTreeHandle,
@@ -60,7 +63,16 @@ function findRow(root: HTMLElement | null, id: string) {
  * component renders it, handles keyboard interaction and reports successful
  * operations.
  */
-const FileTreeView: FileTreeComponent = function FileTree({
+export type InternalFileTreeProps = FileTreeProps & {
+  expandOnUnselectableClick?: boolean;
+  getRowAttributes?: FileTreeRowAttributes;
+};
+
+type InternalFileTreeComponent = (
+  props: InternalFileTreeProps & { ref?: Ref<FileTreeHandle> },
+) => ReactElement | null;
+
+const FileTreeView: InternalFileTreeComponent = function FileTree({
   ref,
   rows,
   rootOrder = 'input',
@@ -77,7 +89,7 @@ const FileTreeView: FileTreeComponent = function FileTree({
   onToggleExpand,
   className,
   ...rest
-}: FileTreeProps & { ref?: Ref<FileTreeHandle> }) {
+}: InternalFileTreeProps & { ref?: Ref<FileTreeHandle> }) {
   useI18nRevision();
   const { loadingFallback, emptyFallback, errorFallback } = slots ?? {};
   const exposure = useExposure('file_tree_show');
@@ -165,6 +177,11 @@ const FileTreeView: FileTreeComponent = function FileTree({
   );
 };
 
+export const InternalFileTree: InternalFileTreeComponent = withMonitoring(
+  FileTreeView,
+  'FileTree',
+);
+
 /**
  * 静态树用同一子路径的 toFileTreeRows 转换，异步分页用完整 rows。单选传 selectedKey，多选传 selectedKeys。
  * Use URI-based rows for a static tree. Supply visible rows for lazy loading.
@@ -179,4 +196,4 @@ const FileTreeView: FileTreeComponent = function FileTree({
  * }
  * ```
  */
-export const FileTree = withMonitoring(FileTreeView, 'FileTree');
+export const FileTree: FileTreeComponent = InternalFileTree;

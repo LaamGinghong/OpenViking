@@ -83,3 +83,46 @@ test('the i18n subpath configures components without changing the host instance'
   assert.equal(hostI18next.options.defaultNS, 'host');
   assert.equal(hostI18next.t('welcome'), 'Host English');
 });
+
+test('ErrorContent built-in details labels follow initI18n language switches', async () => {
+  const { initI18n } = await import('@openviking/react/i18n');
+  const { ErrorContent } =
+    await import('@openviking/react/components/error-content');
+  const { mount } = await import('./helpers/module-dom.mjs');
+  const { act, createElement } = await import('react');
+  try {
+    await initI18n('en');
+    const view = await mount(
+      createElement(ErrorContent, {
+        size: 'inline-card',
+        title: 'Request failed',
+        details: 'HTTP 503',
+      }),
+    );
+    try {
+      const toggle = () =>
+        view.container.querySelector('.ov-error-content__details-toggle');
+      assert.equal(toggle()?.textContent, 'View details');
+      await act(() => toggle()?.click());
+      assert.equal(toggle()?.textContent, 'Hide details');
+      assert.equal(
+        view.container.querySelector('.ov-error-content__details-title')
+          ?.textContent,
+        'Diagnostics',
+      );
+      await act(async () => {
+        await initI18n('zh');
+      });
+      assert.equal(toggle()?.textContent, '收起详情');
+      assert.equal(
+        view.container.querySelector('.ov-error-content__details-title')
+          ?.textContent,
+        '诊断信息',
+      );
+    } finally {
+      await view.unmount();
+    }
+  } finally {
+    await initI18n('zh');
+  }
+});

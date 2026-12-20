@@ -30,7 +30,7 @@ export function CommandConsoleContent({
   history = records,
   inputDisabled: disabled = false,
   busy = false,
-  emptyState,
+  slots,
   quickCommands,
   commands = [],
   commandGroups = [],
@@ -154,7 +154,7 @@ export function CommandConsoleContent({
             ))
           ) : (
             <CommandConsoleEmptyRegion
-              emptyState={emptyState}
+              emptyState={slots?.emptyState}
               commands={shortcuts}
               labels={text}
               disabled={inputDisabled || readOnly}

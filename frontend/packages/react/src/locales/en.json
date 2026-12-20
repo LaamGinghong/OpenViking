@@ -405,6 +405,12 @@
   "developing_your_own_agent": "Build Your Own Agent",
   "error_boundary_en_us_failed": "This section could not be displayed.",
   "error_boundary_en_us_retry": "Retry display",
+  "error_content_copied": "Copied",
+  "error_content_copy_details": "Copy details",
+  "error_content_copy_failed": "Copy failed",
+  "error_content_details": "View details",
+  "error_content_details_title": "Diagnostics",
+  "error_content_hide_details": "Hide details",
   "experience_dashboard_all": "All time",
   "experience_dashboard_all_experiences": "All experiences",
   "experience_dashboard_application": "Experience application data",
@@ -1015,5 +1021,6 @@
   "wiki_dashboard_retry": "Retry",
   "wiki_dashboard_severity": "Severity",
   "wiki_dashboard_solution": "Solution",
-  "generate_a_daily_newspaper_based_on_the_selected_directory_and_set_up_regular_up": "Generate a daily report based on the selected directory and set up regular updates"
+  "generate_a_daily_newspaper_based_on_the_selected_directory_and_set_up_regular_up": "Generate a daily report based on the selected directory and set up regular updates",
+  "organize_the_files_in_the_selected_directory_into_a_wiki_": "Organize the files in the selected directory into a Wiki."
 }

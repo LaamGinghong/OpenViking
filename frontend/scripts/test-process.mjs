@@ -130,8 +130,8 @@ export function runFrontendTests(cwd, output, targets) {
   return startTests(frontendTestArguments(targets), {
     cwd,
     env: { ...process.env, NODE_ENV: 'test', OV_UI_TEST_HOOKS: output },
-    // Full-suite runs need room for slower hosted runners; keep the watchdog.
-    timeout: 600_000,
+    // Full-suite runs on hosted runners need room for 500+ test files; keep the watchdog.
+    timeout: Number(process.env.OV_UI_TEST_TIMEOUT_MS) || 1_200_000,
   }).completed;
 }
 

@@ -11,7 +11,7 @@ import CloseIcon from '../../../../icons/svg/viking-bot/remove.svg?react';
 
 import { CheckIcon } from '../../icons/index.js';
 import SearchIcon from '../../../../icons/svg/scope-switcher/search.svg?react';
-import { FileTree } from '../file-tree/index.js';
+import { InternalFileTree } from '../file-tree/file-tree.js';
 import type { FileTreeHandle, FileTreeEntryRow } from '../file-tree/types.js';
 import { normalizeUri } from './selection.js';
 import type { ContextPickerProps, PickerPanelProps } from './types.js';
@@ -101,7 +101,7 @@ export function PickerTree({
           Trailing: props.slots?.rowTrailing,
         }}
       >
-        <FileTree
+        <InternalFileTree
           ref={tree}
           rows={rows}
           rootOrder={props.rootOrder}

@@ -583,18 +583,21 @@ export interface CommandConsoleProps extends RootAttributes {
    * unavailable message. Progress is displayed through records.
    */
   busy?: boolean;
-  /**
-   * 无记录时展示的空态节点，完全替换内置空态。
-   * 省略时按 `quickCommands` 展示内置空态，没有可用快捷命令时不显示任何空态内容；
-   * 传 `null` 时同样不显示。
-   * Empty-state node shown when there are no records, replacing the built-in
-   * empty state. When omitted, the built-in empty state renders the resolved
-   * `quickCommands`; without any resolved command nothing is shown. Passing
-   * `null` also shows nothing.
-   */
-  emptyState?: ReactNode;
-  /** 渲染异常时的替代内容，省略时继承外层或使用内置展示。Render-failure content; inherits or uses the default when omitted. */
-  slots?: { errorFallback?: ErrorFallback };
+  /** 渲染异常和空态替代插槽。Slots for render-error and empty-state overrides. */
+  slots?: {
+    /**
+     * 无记录时展示的空态节点，完全替换内置空态。
+     * 省略时按 `quickCommands` 展示内置空态，没有可用快捷命令时不显示任何空态内容；
+     * 传 `null` 时同样不显示。
+     * Empty-state node shown when there are no records, replacing the built-in
+     * empty state. When omitted, the built-in empty state renders the resolved
+     * `quickCommands`; without any resolved command nothing is shown. Passing
+     * `null` also shows nothing.
+     */
+    emptyState?: ReactNode;
+    /** 渲染异常时的替代内容，省略时继承外层或使用内置展示。Render-failure content; inherits or uses the default when omitted. */
+    errorFallback?: ErrorFallback;
+  };
   /**
    * 统一的界面文案与引导提示；仅替换展示内容，不改变可用性。
    * Interface copy and guidance; replaces display content without changing

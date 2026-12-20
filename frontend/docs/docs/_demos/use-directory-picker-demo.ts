@@ -3,7 +3,7 @@ import type { FileTreeRow } from '@openviking/react/components/file-tree';
 import { contextPickerCatalog } from '#context-picker-data';
 
 /** 离线数据适配；不实现弹窗、选择、键盘或自动定位。 */
-export function useContextPickerDemo(
+export function useDirectoryPickerDemo(
   mode: 'sources' | 'target' | 'skill',
   isZh: boolean,
 ) {

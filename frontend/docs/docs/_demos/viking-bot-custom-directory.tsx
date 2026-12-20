@@ -1,12 +1,12 @@
 import { useLang } from '@rspress/core/runtime';
 import { useState } from 'react';
 import { VikingBotInteraction } from '@openviking/react/components/viking-bot/interaction';
-import { useContextPickerDemo } from '#context-picker-demo';
+import { useDirectoryPickerDemo } from '#directory-picker-demo';
 import '@openviking/react/components/viking-bot/interaction/style.css';
 
 export default function VikingBotCustomDirectory() {
   const isZh = useLang() === 'zh';
-  const data = useContextPickerDemo('target', isZh);
+  const data = useDirectoryPickerDemo('target', isZh);
   const [answer, setAnswer] = useState('');
   return (
     <>

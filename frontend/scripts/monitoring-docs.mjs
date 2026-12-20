@@ -7,6 +7,21 @@ const root = new URL(
 const catalog = JSON.parse(
   await readFile(new URL('catalog.json', root), 'utf8'),
 );
+const retiredOwners = new Set([
+  'ContextPicker',
+  'FileBrowserActionBar',
+  'ScopeSelector',
+  'ScopeSwitcher',
+  'WikiDashboard',
+]);
+const retiredEntries = catalog.filter((entry) => retiredOwners.has(entry.owner));
+if (retiredEntries.length > 0) {
+  throw new Error(
+    `Monitoring catalog contains retired component owners: ${retiredEntries
+      .map((entry) => entry.owner)
+      .join(', ')}`,
+  );
+}
 const profiles = new Map();
 for (const file of ['views.ts', 'transport.ts', 'poll.ts', 'fault.ts']) {
   const source = await readFile(new URL(file, root), 'utf8');

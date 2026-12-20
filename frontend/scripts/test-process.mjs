@@ -1,7 +1,7 @@
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { mkdir, readdir, symlink } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { mkdir, readdir, symlink } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 // Keep the watchdog outside the test event loops: synchronous assertion error
@@ -101,6 +101,25 @@ function frontendTestArguments(targets) {
 }
 
 export function runFrontendTests(cwd, output, targets) {
+  const packageRoot = join(cwd, 'packages/react');
+  const manifest = JSON.parse(
+    readFileSync(join(packageRoot, 'package.json'), 'utf8'),
+  );
+  const requireFromReact = createRequire(join(packageRoot, 'package.json'));
+  const missing = Object.keys(manifest.dependencies ?? {}).filter((name) => {
+    try {
+      requireFromReact.resolve(name);
+      return false;
+    } catch {
+      return true;
+    }
+  });
+  if (missing.length > 0) {
+    console.warn(
+      `React test dependencies are not resolvable from packages/react: ${missing.join(', ')}. ` +
+        'Lazy test groups may fail until the repository dependency installation is complete.',
+    );
+  }
   return startTests(frontendTestArguments(targets), {
     cwd,
     env: { ...process.env, NODE_ENV: 'test', OV_UI_TEST_HOOKS: output },

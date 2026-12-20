@@ -111,3 +111,24 @@ test('FileBrowser supplies the native schedule choices and search options', () =
   ])
     assert.ok(files.includes(selector), selector);
 });
+
+test('aggregate stylesheets include every public component and module stylesheet', () => {
+  const barrels = {
+    components: read('src/components/style.css'),
+    modules: read('src/modules/style.css'),
+  };
+  for (const key of Object.keys(entries)) {
+    const match = /^\.\/(components|modules)\/([^/]+)\/style\.css$/.exec(key);
+    if (!match) continue;
+    assert.ok(
+      barrels[match[1]].includes(`'./${match[2]}/style.css'`),
+      `src/${match[1]}/style.css must import ${key}`,
+    );
+  }
+  for (const aggregate of ['style.css', 'components/style.css']) {
+    assert.ok(
+      css.get(aggregate)?.includes('.ov-error-content__inline-card'),
+      `${aggregate} must include ErrorContent styles`,
+    );
+  }
+});

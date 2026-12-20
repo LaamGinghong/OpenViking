@@ -64,10 +64,9 @@ const cases = [
     'CommandConsole outer boundary',
     (f, slots) =>
       h(CommandConsole, {
-        slots,
+        slots: { ...slots, emptyState: h(f.Content) },
         records: [],
         value: '',
-        emptyState: h(f.Content),
       }),
   ],
   [

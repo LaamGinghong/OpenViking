@@ -21,7 +21,10 @@ export function fixture(uri, isDir, intercept, targets = []) {
     if (call.path.endsWith('/fs/attrs')) return ok({ attrs: { tags: [] } });
     if (call.path.endsWith('/fs/stat'))
       return ok({
-        isDir: call.uri === uri ? isDir : true,
+        isDir:
+          call.uri.replace(/\/+$/, '') === uri.replace(/\/+$/, '')
+            ? isDir
+            : true,
         access: 'manage',
       });
     if (call.path.endsWith('/fs/ls')) {

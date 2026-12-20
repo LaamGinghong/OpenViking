@@ -9,16 +9,11 @@ import type {
 import { FilePreview } from '@openviking/react/components/file-preview';
 import { Console } from '@openviking/react/modules/console';
 const names = [
-  'context_picker_render_error',
-  'file_browser_action_bar_render_error',
   'file_tree_render_error',
   'file_preview_render_error',
   'command_console_render_error',
-  'scope_switcher_render_error',
-  'scope_selector_render_error',
   'agent_connect_render_error',
   'viking_bot_render_error',
-  'wiki_dashboard_render_error',
   'experience_dashboard_render_error',
   'file_browser_render_error',
   'console_render_error',

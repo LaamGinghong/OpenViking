@@ -16,7 +16,7 @@ export function startTests(
       '--max-old-space-size=1024',
       '--max-semi-space-size=16',
       '--test',
-      '--test-concurrency=4',
+      `--test-concurrency=${process.env.OV_UI_TEST_CONCURRENCY ?? '4'}`,
       ...args,
     ],
     { cwd, env, stdio, detached: process.platform !== 'win32' },
@@ -107,12 +107,9 @@ export function runFrontendTests(cwd, output, targets) {
   );
   const requireFromReact = createRequire(join(packageRoot, 'package.json'));
   const missing = Object.keys(manifest.dependencies ?? {}).filter((name) => {
-    try {
-      requireFromReact.resolve(name);
-      return false;
-    } catch {
-      return true;
-    }
+    const packagePath = join(packageRoot, 'node_modules', ...name.split('/'), 'package.json');
+    const hoistedPath = join(cwd, 'node_modules', ...name.split('/'), 'package.json');
+    return !existsSync(packagePath) && !existsSync(hoistedPath);
   });
   if (missing.length > 0) {
     console.warn(

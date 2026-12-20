@@ -1,3 +1,5 @@
+import { Tab, Tabs } from '@rspress/core/theme';
+
 # VikingBot
 
 Shows the conversation messages your app provides, with a composer and a pending-interaction area: sending, stopping and opening resources are reported through callbacks, and the component sends no requests.
@@ -137,10 +139,12 @@ For messages, session IDs and diagnostics, `onCopy` performs the write. Return t
 
 Use `slots.message` to render a row from its `message` prop, including actions and accessible content. Use `slots.messageList` to replace the entire list.
 
+<Tabs>
+<Tab label="Props">
+
 | Property            | Description                                                                                                                                                                      | Type                                                  | Default  |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | -------- |
 | ref                 | Handle for the built-in editor                                                                                                                                                   | `RefObject<VikingBotComposerRef \| null>`             | -        |
-| slots.message       | Customize a single row                                                                                                                                                           | `ComponentType<{ message: VikingBotMessage }>`        | -        |
 | messages            | Messages of the current session                                                                                                                                                  | `readonly VikingBotMessage[]`                         | Required |
 | streaming           | Partial reply. Supply `onCancel` only if the reply can be stopped.                                                                                                               | `VikingBotStreamingState & { onCancel?: () => void }` | -        |
 | sessions            | Optional controls. Omit items to keep just session identity and the new-session action.                                                                                          | `VikingBotSessions`                                   | -        |
@@ -149,14 +153,26 @@ Use `slots.message` to render a row from its `message` prop, including actions a
 | onOpenUri           | Called with a resource URI when the user opens a resource in a message, locates the current session or opens a reference tag in the composer                                     | `(uri: string) => void`                               | -        |
 | onCopy              | Takes over copying, including the session ID and date diagnostics; when omitted, user messages use the built-in copy and assistant replies show no copy button                   | `(text: string) => void \| Promise<void>`             | -        |
 | onMessageAction     | Called when an action button on a message is clicked                                                                                                                             | `(messageId: string, actionKey: string) => void`      | -        |
-| slots.header        | Replaces the header, so the built-in session controls are hidden; `null` hides the header                                                                                        | `ReactNode`                                           | -        |
-| slots.headerActions | Extra controls in the session controls of the header; hidden when `header` is set                                                                                                | `ReactNode`                                           | -        |
-| slots.footer        | Content between the message area and the composer                                                                                                                                | `ReactNode`                                           | -        |
-| slots.emptyState    | Content shown when there are no messages or streaming parts; the welcome area when omitted (text from `labels.welcomeTitle` and `labels.welcomeDescription`), nothing for `null` | `ReactNode`                                           | -        |
-| slots.messageList   | Replaces the message area, empty state included; `null` hides it                                                                                                                 | `ReactNode`                                           | -        |
-| slots.composer      | Replace the editor and own submission. Hidden during questions.                                                                                                                  | `ReactNode`                                           | -        |
-| slots               | Conversation regions and error fallback                                                                                                                                          | `VikingBotSlots`                                      | -        |
+| slots               | Conversation regions and error fallback; see the Slots tab for individual fields | `VikingBotSlots` | - |
 | labels              | Overrides interface text; all keys are listed in `VikingBotLabels`                                                                                                               | `VikingBotLabels`                                     | -        |
+
+</Tab>
+<Tab label="Slots">
+
+**VikingBot slots**
+
+| Field | Description | Type | Default |
+| ----- | ----------- | ---- | ------- |
+| message       | Customize a single row                                                                                                                                                           | `ComponentType<{ message: VikingBotMessage }>`        | -        |
+| header        | Replaces the header, so the built-in session controls are hidden; `null` hides the header                                                                                        | `ReactNode`                                           | -        |
+| headerActions | Extra controls in the session controls of the header; hidden when `header` is set                                                                                                | `ReactNode`                                           | -        |
+| footer        | Content between the message area and the composer                                                                                                                                | `ReactNode`                                           | -        |
+| emptyState    | Content shown when there are no messages or streaming parts; the welcome area when omitted (text from `labels.welcomeTitle` and `labels.welcomeDescription`), nothing for `null` | `ReactNode`                                           | -        |
+| messageList   | Replaces the message area, empty state included; `null` hides it                                                                                                                 | `ReactNode`                                           | -        |
+| composer      | Replace the editor and own submission. Hidden during questions.                                                                                                                  | `ReactNode`                                           | -        |
+
+</Tab>
+</Tabs>
 
 ### VikingBotDebugContext
 
@@ -528,12 +544,27 @@ Only visible fields are validated: `none` skips time and weekday, and `daily` sk
 
 ### VikingBotInteractionField
 
+<Tabs>
+<Tab label="Props">
+
 | Property      | Description                                                                                            | Type                                                                                                                      | Default        |
 | ------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | -------------- |
 | label         | Replace the field label                                                                                | `ReactNode`                                                                                                               | Built-in label |
 | description   | Replace help text                                                                                      | `ReactNode`                                                                                                               | Built-in help  |
 | validate      | Return a message to reject submission or an empty value to accept; `answer` is the full current answer | `(value: Value, answer: VikingBotInteractionAnswer, context: { signal: AbortSignal }) => ReactNode \| Promise<ReactNode>` | -              |
-| slots.control | Replace the input control                                                                              | `ComponentType<VikingBotInteractionControlSlotProps<Value>>`                                                              | -              |
+| slots | Custom rendering; see the Slots tab for fields | `VikingBotInteractionField<Value>['slots']` | - |
+
+</Tab>
+<Tab label="Slots">
+
+**VikingBotInteractionField slots**
+
+| Field | Description | Type | Default |
+| ----- | ----------- | ---- | ------- |
+| control | Replace the input control                                                                              | `ComponentType<VikingBotInteractionControlSlotProps<Value>>`                                                              | -              |
+
+</Tab>
+</Tabs>
 
 ### VikingBotInteractionControlSlotProps
 
@@ -604,15 +635,33 @@ Choose the update frequency with segmented radio controls. Weekly updates includ
 
 #### custom
 
+<Tabs>
+<Tab label="Props">
+
 | Property      | Description                                                                      | Type                                                  | Default  |
 | ------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------- | -------- |
 | kind          | Question type                                                                    | `'custom'`                                            | Required |
-| slots.content | Custom question body                                                             | `ComponentType<VikingBotInteractionContentSlotProps>` | -        |
 | question      | Question text; `custom` draws everything in `render`, so this field is not shown | `ReactNode`                                           | -        |
+| slots | Custom question-body slot; see the Slots tab for fields | `{ content: ComponentType<VikingBotInteractionContentSlotProps> }` | - |
+
+</Tab>
+<Tab label="Slots">
+
+**VikingBotInteractionRequest custom slot**
+
+| Field | Description | Type | Default |
+| ----- | ----------- | ---- | ------- |
+| content | Custom question body                                                             | `ComponentType<VikingBotInteractionContentSlotProps>` | -        |
+
+</Tab>
+</Tabs>
 
 ### VikingBotInteractionDirectoryPicker
 
 Used by `target.directoryPicker` or `choice.customOption.directoryPicker`. Cancelling discards the modal selection and preserves the answer. Automatic reveal expands only the initial URI's ancestors and loads missing pages; user search or tree navigation stops it. The host supplies data and operation callbacks, while the component owns the interaction.
+
+<Tabs>
+<Tab label="Props">
 
 | Property              | Description                                                                           | Type                                      | Default           |
 | --------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------- | ----------------- |
@@ -623,11 +672,23 @@ Used by `target.directoryPicker` or `choice.customOption.directoryPicker`. Cance
 | treeLoading           | Show the initial tree placeholder. Refreshing existing rows is separate.              | `boolean`                                 | false             |
 | loading               | Search or refresh pending state                                                       | `boolean`                                 | `false`           |
 | error                 | Load error; cached rows remain available with retry                                   | `ReactNode`                               | -                 |
-| slots.loadingFallback | Initial loading content                                                               | `ReactNode`                               | -                 |
-| slots.errorFallback   | Replacement for a whole-tree error row                                                | `ReactNode`                               | -                 |
-| slots.emptyFallback   | Content when no directories are available                                             | `ReactNode`                               | No search results |
 | permission            | Host-owned permission state for the current draft                                     | `VikingBotInteractionDirectoryPermission` | -                 |
 | onSelectionChange     | Reports the draft URI so the host can load permissions                                | `(uri: string) => void`                   | -                 |
+| slots | Custom rendering; see the Slots tab for fields | `VikingBotInteractionDirectoryPicker['slots']` | - |
+
+</Tab>
+<Tab label="Slots">
+
+**VikingBotInteractionDirectoryPicker slots**
+
+| Field | Description | Type | Default |
+| ----- | ----------- | ---- | ------- |
+| loadingFallback | Initial loading content                                                               | `ReactNode`                               | -                 |
+| errorFallback   | Replacement for a whole-tree error row                                                | `ReactNode`                               | -                 |
+| emptyFallback   | Content when no directories are available                                             | `ReactNode`                               | No search results |
+
+</Tab>
+</Tabs>
 
 ### VikingBotInteractionDirectoryOperations
 

@@ -1,3 +1,5 @@
+import { Tab, Tabs } from '@rspress/core/theme';
+
 # FileBrowser
 
 A file browser that combines a directory tree, search and a file preview. It reads OpenViking directories and content itself and supports editing, `.ovpack` import and export, version history and permission management, with built-in Wiki and experience dashboards.
@@ -143,6 +145,9 @@ Opening a folder automatically expands a chain of sole child folders. Expansion 
 
 ### FileBrowser
 
+<Tabs>
+<Tab label="Props">
+
 | Property                  | Description                                                                                                                                          | Type                                                                            | Default       |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------- |
 | uri                       | Use with onNavigate and omit defaultUri. Pass null to clear the selection.                                                                           | `string \| null`                                                                | -             |
@@ -153,18 +158,40 @@ Opening a folder automatically expands a chain of sole child folders. Expansion 
 | onExpansionSnapshotChange | Reports the complete snapshot, including optional ordered `pendingEdits`. Save the full object for restoration.                                      | `(snapshot: FileBrowserExpansionSnapshot) => void`                              | -             |
 | readOnly                  | Disable writes or return true to restrict a particular operation. Cannot grant access.                                                               | `boolean \| ((target: FileBrowserWriteTarget) => boolean)`                      | `false`       |
 | acl                       | Enable grants. Use enabled: false with deniedEntries: hide for filtering only.                                                                       | `boolean \| FileBrowserAclOptions \| { enabled: false, deniedEntries: 'hide' }` | `false`       |
-| slots.connectAgent        | Host-owned connection entry. Keep the trigger ref and original click handler.                                                                        | `ComponentType<FileBrowserConnectSlotProps>`                                    | -             |
 | agentConnect              | Built-in connection drawer. Mutually exclusive with slots.connectAgent.                                                                              | `AgentConnectProps`                                                             | -             |
 | onImportResources         | Handles the default import action. Read-only mode disables the button and suppresses the callback.                                                   | `() => void`                                                                    | -             |
-| slots.importResources     | Receives trigger and disabled. Disable restricted imports in read-only mode. The host controls unrelated management actions. Pass null to hide.      | `ComponentType<FileBrowserImportResourcesSlotProps> \| null`                    | -             |
 | previewActions            | Shows or hides the built-in preview actions, see `FileBrowserPreviewActions` below                                                                   | `FileBrowserPreviewActions`                                                     | -             |
 | systemFileEditing         | Editing configuration for one system file, subject to read-only mode.                                                                                | `FileBrowserProps['systemFileEditing']`                                         | -             |
 | experienceDataSource      | Overrides individual requests for the built-in experience dashboard and keeps its UI, paging, and retry behavior                                     | `ExperienceDataSource`                                                          | -             |
-| slots.dashboard           | Omit for built-in dashboards, render your own component, or pass null to turn off all dashboards.                                                    | `ComponentType<FileBrowserDashboardSlotProps> \| null`                          | -             |
-| slots                     | `treeFooter` stays at the bottom of the tree pane; `errorFallback` replaces [rendering-error content](../guide/getting-started#custom-error-display) | `FileBrowserProps['slots']`                                                     | -             |
+| slots                     | Custom tree, preview and state content; see the Slots tab for individual fields.                      | `FileBrowserProps['slots']`                                                     | -             |
 | className, style          | Root style and layout with accessibility, focus and keyboard attributes                                                                              | HTML attributes                                                                 | -             |
 | confirmResourceLeave      | Confirm before changing resources, dashboards or preview tabs. Return false to stay.                                                                 | `() => boolean \| Promise<boolean>`                                             | -             |
 | onEditingStateChange      | Notify the host when editing or unsaved changes change                                                                                               | `(editing: boolean, dirty: boolean) => void`                                    | -             |
+
+
+
+</Tab>
+<Tab label="Slots">
+
+**FileBrowserSlots**
+| Property     | Description                                                          | Type                                                        | Default |
+| ------------ | -------------------------------------------------------------------- | ----------------------------------------------------------- | ------- |
+| footerMeta | Append footer metadata for the file or directory. | `ComponentType<FileBrowserFooterMetaSlotProps>` | - |
+| extraActions | Appended to the default action area; hidden while editing. | `ReactNode` | - |
+| actions | Replace the default preview actions. Pass null to hide them. | `ComponentType<FileBrowserPreviewActionsSlotProps> \| null` | - |
+| hiddenPathMenu | Replace the hidden path menu. | `FileBrowserSlots['hiddenPathMenu']` | - |
+| systemDirectoryBody | Replace the system-directory body. | `ReactNode` | - |
+| connectAgent | Host-owned connection entry. | `ComponentType<FileBrowserConnectSlotProps>` | - |
+| importResources | Replace the import entry. Pass null to hide it. | `ComponentType<FileBrowserImportResourcesSlotProps> \| null` | - |
+| dashboard | Replace the built-in dashboard, or pass null to disable dashboard discovery. | `ComponentType<FileBrowserDashboardSlotProps> \| null` | - |
+| treeFooter | Content below the tree, outside its scroll area. | `ReactNode` | - |
+| errorFallback | Replacement content for rendering errors. | `ErrorFallback` | - |
+
+Each item is a single action or an array of actions; see [FilePreview](../components/file-preview) for the action format.
+
+
+</Tab>
+</Tabs>
 
 ### FileBrowserNavigation
 
@@ -218,20 +245,6 @@ List actions to hide in `excludedActions`. An empty list uses the resource defau
 | items             | Action list or a factory that receives the current context. | `FileBrowserPreviewActions['items']`                                                                                                       | -       |
 | exportPackEnabled | Opt in to exports for supported directories.                | `boolean`                                                                                                                                  | `false` |
 | excludedActions   | Hide actions without changing permissions.                  | `readonly ('copyPath' \| 'viewSwitch' \| 'edit' \| 'copyContent' \| 'download' \| 'history' \| 'importPack' \| 'delete' \| 'configure')[]` | []      |
-
-### FileBrowserSlots
-
-Use `confirmResourceLeave` to guard departures from a custom dashboard while it has an unsaved draft. Return `false` to keep the current selection and its dashboard mounted.
-
-The same `confirmResourceLeave` check runs when switching preview tabs. Cancel to keep the active tab and draft. To expose editing for one system file, pass `systemFileEditing: { uri, editing }` only after the host checks the user and file permissions. Read-only mode still blocks editing.
-
-| Property     | Description                                                          | Type                                                        | Default |
-| ------------ | -------------------------------------------------------------------- | ----------------------------------------------------------- | ------- |
-| footerMeta   | Append footer metadata for the file or directory.                    | `ComponentType<FileBrowserFooterMetaSlotProps>`             | -       |
-| actions      | Replace the default actions. Pass null to hide them.                 | `ComponentType<FileBrowserPreviewActionsSlotProps> \| null` | -       |
-| extraActions | Appended to the end of the default action area; hidden while editing | `ReactNode`                                                 | -       |
-
-Each item is a single action or an array of actions; see [FilePreview](../components/file-preview) for the action format.
 
 ### FileBrowserPreviewActionContext
 
@@ -528,6 +541,12 @@ Pass host request functions through `experienceDataSource`. Omitted functions us
 ### Experience dashboard sections
 
 Use `slots.dashboard` to replace the whole view or return `children` for the built-in dashboard. For custom sections, supply data and slots to a standalone [ExperienceDashboard](./experience-dashboard). Alternatively pass source. Import ExperienceDataSource from the experience dashboard module.
+
+
+### Draft protection and system file editing
+
+Use `confirmResourceLeave` to guard departures from a custom dashboard while it has an unsaved draft. Return `false` to keep the current selection and its dashboard mounted.
+The same `confirmResourceLeave` check runs when switching preview tabs. Cancel to keep the active tab and draft. To expose editing for one system file, pass `systemFileEditing: { uri, editing }` only after the host checks the user and file permissions. Read-only mode still blocks editing.
 
 :::
 

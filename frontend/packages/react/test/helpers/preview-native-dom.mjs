@@ -28,6 +28,7 @@ export function fixture(uri, isDir, intercept, targets = []) {
         access: 'manage',
       });
     if (call.path.endsWith('/fs/ls')) {
+      const normalizedUri = uri.replace(/\/+$/, '');
       // A directory listing returns only direct children. A deep-linked
       // document below a compile target must not appear twice in the tree.
       const children = new Map();
@@ -40,7 +41,7 @@ export function fixture(uri, isDir, intercept, targets = []) {
         const target = targets.some(({ to }) => to === child);
         children.set(child, {
           uri: child,
-          isDir: target || child !== uri || isDir,
+          isDir: target || child !== normalizedUri || isDir,
           ...(target ? { tags: ['compile_target=true'] } : {}),
         });
       }

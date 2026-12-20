@@ -81,9 +81,11 @@ export const inactiveCards: ConsoleProps = {
   conversation: { messages: [] },
   chatOptions: { hitl: false },
 };
-// @ts-expect-error A click observer cannot replace insertion.
 export const oldObserver: ConsoleProps = {
-  chatOptions: { onQuickInputSelect() {} },
+  chatOptions: {
+    // @ts-expect-error The observer name was removed in favor of onQuickInputUsed.
+    onQuickInputSelect() {},
+  },
 };
 export const observed: ConsoleProps = {
   chatOptions: { onQuickInputUsed() {} },

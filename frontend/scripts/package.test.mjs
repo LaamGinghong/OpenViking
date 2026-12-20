@@ -92,6 +92,7 @@ test('business entries expose components without headless Hooks', async () => {
     false,
   );
   for (const path of [
+    'components/error-content',
     'components/scope-selector',
     'components/scope-switcher',
     'components/user-avatar',

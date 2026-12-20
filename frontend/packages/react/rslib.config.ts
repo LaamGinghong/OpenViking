@@ -39,6 +39,7 @@ export default defineConfig({
           'components/file-tree': './src/components/file-tree/index.ts',
           'components/middle-ellipsis-path':
             './src/components/middle-ellipsis-path/index.ts',
+          'components/error-content': './src/components/error-content/index.ts',
           'components/file-preview': './src/components/file-preview/index.ts',
           'components/command-console':
             './src/components/command-console/index.ts',

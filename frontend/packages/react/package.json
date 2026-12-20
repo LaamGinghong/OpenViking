@@ -52,6 +52,14 @@
       "types": "./dist/style-entry.d.ts",
       "default": "./dist/components/middle-ellipsis-path/style.css"
     },
+    "./components/error-content": {
+      "types": "./dist/components/error-content/index.d.ts",
+      "import": "./dist/components/error-content.js"
+    },
+    "./components/error-content/style.css": {
+      "types": "./dist/style-entry.d.ts",
+      "default": "./dist/components/error-content/style.css"
+    },
     "./components/file-preview": {
       "types": "./dist/components/file-preview/index.d.ts",
       "import": "./dist/components/file-preview.js"

@@ -27,3 +27,7 @@ export default function Resource() {
   );
 }
 ```
+
+## 局部错误展示
+
+从 `@openviking/react/components/error-content` 引入 `ErrorContent`，同时加载该子路径的 `style.css`。`details` 展示诊断，`actions` 提供重试操作。重试逻辑由应用负责，多个操作可在插槽内组合。

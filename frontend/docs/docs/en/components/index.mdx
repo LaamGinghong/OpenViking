@@ -27,3 +27,7 @@ export default function Resource() {
   );
 }
 ```
+
+## Local errors
+
+Import `ErrorContent` from `@openviking/react/components/error-content` and load its `style.css`. Use `details` for diagnostics and `actions` for retry controls. The host owns retry behavior and can group multiple controls in the slot.

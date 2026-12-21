@@ -2,7 +2,9 @@ export * from './console.js';
 export {
   ConsoleActivationPanel,
   type ConsoleActivationErrorPhase,
+  type ConsoleActivationPanelLabels,
   type ConsoleActivationPanelProps,
+  type ConsoleActivationPanelSlots,
 } from './activation-card/activation-panel.js';
 export {
   TaskNoticeCenter,

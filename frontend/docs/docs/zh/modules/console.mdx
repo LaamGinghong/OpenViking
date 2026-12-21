@@ -225,7 +225,7 @@ Console 在 `request_user_input` 工具成功且当前轮正常结束后展示�
 
 ### 独立激活与任务通知
 
-仅使用 `ConsoleActivationPanel` 时引入 `@openviking/react/modules/console/activation-card/style.css`。`activationDisabled` 跳过激活检查，`startDisabled` 仅禁用启动操作。`onBeforeStart` 返回 false 可取消启动。`onReady` 通知可用，`onError` 提供失败阶段。`taskNotices` 配置区块通知，页面级任务句柄通过 `TaskNoticeCenter` 下的 `TaskNoticeHandleContext` 获取。`TaskNoticeCenter` 的 `notificationStyle` 默认是 `native`。使用全局宿主时只挂载一个通知中心。
+仅使用 `ConsoleActivationPanel` 时引入 `@openviking/react/modules/console/activation-card/style.css`。自定义媒体、介绍与操作区传入 `slots`（`media` / `intro` / `actions`），覆盖卡片标题与说明传入 `labels`（`title` / `description`）。`activationDisabled` 跳过激活检查，`startDisabled` 仅禁用启动操作。`onBeforeStart` 返回 false 可取消启动。`onReady` 通知可用，`onError` 提供失败阶段。`taskNotices` 配置区块通知，页面级任务句柄通过 `TaskNoticeCenter` 下的 `TaskNoticeHandleContext` 获取。`TaskNoticeCenter` 的 `notificationStyle` 默认是 `native`。使用全局宿主时只挂载一个通知中心。
 
 :::
 

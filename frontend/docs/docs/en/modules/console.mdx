@@ -223,7 +223,7 @@ Pass `notices` and `onRemove` to StackedNotification. Locale and stack labels ha
 
 ### Standalone activation and tasks
 
-For `ConsoleActivationPanel` alone, import `@openviking/react/modules/console/activation-card/style.css`. `activationDisabled` skips the check. `startDisabled` disables the start action. Return false from `onBeforeStart` to cancel. `onReady` signals readiness and `onError` reports the failing phase. Set `taskNotices` for task feedback. Read `TaskNoticeHandleContext` under a `TaskNoticeCenter` for host-managed progress. `TaskNoticeCenter` defaults to `native` for `notificationStyle`. Mount a global notice center only once.
+For `ConsoleActivationPanel` alone, import `@openviking/react/modules/console/activation-card/style.css`. Pass custom media, intro, and action nodes through `slots` (`media` / `intro` / `actions`), and override card copy through `labels` (`title` / `description`). `activationDisabled` skips the check. `startDisabled` disables the start action. Return false from `onBeforeStart` to cancel. `onReady` signals readiness and `onError` reports the failing phase. Set `taskNotices` for task feedback. Read `TaskNoticeHandleContext` under a `TaskNoticeCenter` for host-managed progress. `TaskNoticeCenter` defaults to `native` for `notificationStyle`. Mount a global notice center only once.
 
 :::
 

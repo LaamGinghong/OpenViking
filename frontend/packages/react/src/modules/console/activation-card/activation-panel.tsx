@@ -9,27 +9,37 @@ import {
 export type ConsoleActivationErrorPhase =
   'collection-error' | 'load-error' | 'start-error';
 
-export interface ConsoleActivationPanelProps {
-  /** 更换账号或服务时更新，隔离激活状态。Change when the account or service changes. */
-  scopeKey?: string;
-  /** 提供 isEligible、getStatus、start。省略视为就绪。Omit for an already available service. */
-  activation?: ConsoleBotActivation;
-  /** 激活卡标题。Card title. */
-  title?: string;
-  /** 激活卡说明。Card description. */
-  description?: string;
-  /** 不发起激活检查。Skip activation checks. */
-  activationDisabled?: boolean;
-  /** 宿主用于取消请求的信号。Host cancellation signal. */
-  signal?: AbortSignal;
-  /** 禁用启动操作。Disable the start action. */
-  startDisabled?: boolean;
+export interface ConsoleActivationPanelSlots {
   /** 自定义操作区。Custom activation actions. */
   actions?: ReactNode;
   /** 自定义介绍媒体。Introductory media. */
   media?: ReactNode;
   /** 自定义介绍内容。Introductory content. */
   intro?: ReactNode;
+}
+
+export interface ConsoleActivationPanelLabels {
+  /** 激活卡标题。Card title. */
+  title?: string;
+  /** 激活卡说明。Card description. */
+  description?: string;
+}
+
+export interface ConsoleActivationPanelProps {
+  /** 更换账号或服务时更新，隔离激活状态。Change when the account or service changes. */
+  scopeKey?: string;
+  /** 提供 isEligible、getStatus、start。省略视为就绪。Omit for an already available service. */
+  activation?: ConsoleBotActivation;
+  /** 不发起激活检查。Skip activation checks. */
+  activationDisabled?: boolean;
+  /** 宿主用于取消请求的信号。Host cancellation signal. */
+  signal?: AbortSignal;
+  /** 禁用启动操作。Disable the start action. */
+  startDisabled?: boolean;
+  /** 自定义媒体、介绍与操作区插槽。Custom media, intro and action slots. */
+  slots?: ConsoleActivationPanelSlots;
+  /** 覆盖默认卡片标题与说明文案。Override default card title and description copy. */
+  labels?: ConsoleActivationPanelLabels;
   /** 启动前执行，返回 false 阻止启动。Return false to cancel startup. */
   onBeforeStart?: () => boolean | void;
   /** 当前作用域可用时通知宿主。Called when this scope becomes ready. */
@@ -63,14 +73,11 @@ export function ConsoleActivationPanel({
   scopeKey,
   signal,
   startDisabled,
+  slots,
+  labels,
   onBeforeStart,
   onReady,
   onError,
-  actions,
-  media,
-  intro,
-  title,
-  description,
 }: ConsoleActivationPanelProps) {
   const { state, start, retry } = useBotActivation({
     activation,
@@ -123,11 +130,11 @@ export function ConsoleActivationPanel({
       {state.status !== 'ready' && state.status !== 'disabled' ? (
         <ConsoleActivationCard
           status={cardStatus}
-          media={media}
-          intro={intro}
-          title={title}
-          description={description}
-          actions={actions}
+          media={slots?.media}
+          intro={slots?.intro}
+          title={labels?.title}
+          description={labels?.description}
+          actions={slots?.actions}
           actionDisabled={
             startDisabled &&
             (state.status === 'not-started' || state.status === 'start-error')

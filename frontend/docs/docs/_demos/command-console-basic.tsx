@@ -4,10 +4,7 @@ import { CommandConsole } from '@openviking/react/components/command-console';
 import '@openviking/react/components/command-console/style.css';
 import { createCommandConsoleRecords } from '#command-console-records';
 import { createCommandConsoleDemoRecord } from '#command-console-demo-result';
-import {
-  createCommandConsoleCommands,
-  createCommandConsoleCommandGroups,
-} from '#command-console-commands';
+import { createCommandConsoleCommands } from '#command-console-commands';
 
 function CommandConsoleDemo({ locale }: { locale: 'en-US' | 'zh-CN' }) {
   const isChinese = locale === 'zh-CN';
@@ -24,7 +21,6 @@ function CommandConsoleDemo({ locale }: { locale: 'en-US' | 'zh-CN' }) {
           value={value}
           busy={records.some((record) => record.status === 'pending')}
           commands={createCommandConsoleCommands(locale)}
-          commandGroups={createCommandConsoleCommandGroups(locale)}
           onChange={setValue}
           onSubmit={(command) => {
             const createdAtMs = Date.now();

@@ -65,21 +65,20 @@ FileTree 把宿主提供的行渲染成可展开、可键盘操作的文件树�
 <Tabs>
 <Tab label="Props">
 
-| 参数                | 说明                                                                                  | 类型                                                   | 默认值           |
-| ------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------- |
-| rows                | 按渲染顺序排列的可见行                                                                | `readonly FileTreeRow[]`                               | 必填             |
-| selectedKey         | 当前选中的行 `id`，由宿主持有                                                         | `string \| null`                                       | -                |
-| selectedKeys        | 多选行 ID，与 selectedKey 互斥。                                                      | `readonly string[]`                                    | -                |
-| rootOrder           | 根目录顺序，`'context'` 按 `user`、`session`、`agent`、`resources` 排列，其他目录在后 | `'input' \| 'context'`                                 | `'input'`        |
-| rowTrailingPosition | 行尾插槽的位置及长名称的横向滚动方式                                                  | `'row-end' \| 'viewport-end' \| 'viewport-end-scroll'` | `'viewport-end'` |
-| treeLoading         | 首次加载时显示整树占位，已有数据刷新用独立状态。                                      | `boolean`                                              | false            |
-| operations          | 同一行同一操作防重，选择和展开可在成功后通知                                          | `FileTreeOperations`                                   | -                |
-| onRowSelect         | 直接处理选择，若提供 operations.select 则仅在操作成功且该行仍有效时通知               | `(row: FileTreeEntryRow) => void`                      | -                |
-| onToggleExpand      | 展开或折叠目录。提供对应异步操作时仅在成功后通知。                                    | `(row: FileTreeEntryRow) => void`                      | -                |
-| slots               | 自定义行和状态展示，详细字段见「插槽」Tab                                             | `FileTreeSlots`                                        | -                |
-| labels              | 覆盖界面文案                                                                          | `FileTreeLabels`                                       | -                |
-| className、style    | 根元素外观与布局，支持无障碍、焦点与键盘属性，`aria-label` 同时作为树的无障碍名称     | HTML 属性                                              | -                |
-| ref                 | 取得 `FileTreeHandle`，用于查找行元素或滚动到某一行                                   | `Ref<FileTreeHandle>`                                  | -                |
+| 参数                | 说明                                                                              | 类型                                                   | 默认值           |
+| ------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------- |
+| rows                | 按渲染顺序排列的可见行                                                            | `readonly FileTreeRow[]`                               | 必填             |
+| selectedKey         | 当前选中的行 `id`，由宿主持有                                                     | `string \| null`                                       | -                |
+| selectedKeys        | 多选行 ID，与 selectedKey 互斥。                                                  | `readonly string[]`                                    | -                |
+| rowTrailingPosition | 行尾插槽的位置及长名称的横向滚动方式                                              | `'row-end' \| 'viewport-end' \| 'viewport-end-scroll'` | `'viewport-end'` |
+| treeLoading         | 首次加载时显示整树占位，已有数据刷新用独立状态。                                  | `boolean`                                              | false            |
+| operations          | 同一行同一操作防重，选择和展开可在成功后通知                                      | `FileTreeOperations`                                   | -                |
+| onRowSelect         | 直接处理选择，若提供 operations.select 则仅在操作成功且该行仍有效时通知           | `(row: FileTreeEntryRow) => void`                      | -                |
+| onToggleExpand      | 展开或折叠目录。提供对应异步操作时仅在成功后通知。                                | `(row: FileTreeEntryRow) => void`                      | -                |
+| slots               | 自定义行和状态展示，详细字段见「插槽」Tab                                         | `FileTreeSlots`                                        | -                |
+| labels              | 覆盖界面文案                                                                      | `FileTreeLabels`                                       | -                |
+| className、style    | 根元素外观与布局，支持无障碍、焦点与键盘属性，`aria-label` 同时作为树的无障碍名称 | HTML 属性                                              | -                |
+| ref                 | 取得 `FileTreeHandle`，用于查找行元素或滚动到某一行                               | `Ref<FileTreeHandle>`                                  | -                |
 
 </Tab>
 <Tab label="插槽">
@@ -300,7 +299,6 @@ FileTree 把宿主提供的行渲染成可展开、可键盘操作的文件树�
 - 树状态由宿主持有：展开、选中和子节点加载都在宿主，组件只渲染 `rows`。展开或选中发生后，更新 `expanded` 和 `selectedKey` 再传入。
 - `rows` 是展平后的一维列表，按传入顺序渲染，缩进由 `depth` 决定，组件不检查行之间的层级关系。子节点行及其状态行紧跟在父节点之后，`depth` 为父节点加 1。
 - 行是普通对象，传入前可以自行排序、过滤或按权限裁剪。
-- `rootOrder="context"` 按 URI 首段把根目录排成 `user → session → agent → resources`，接受单复数写法（如 `users`、`agents`），其他目录排在后面并保持相对顺序。只有根层的目录行参与排序，连同子树一起移动，根层的文件行和状态行（如分页行）保持原位置。
 
 ### 行操作
 

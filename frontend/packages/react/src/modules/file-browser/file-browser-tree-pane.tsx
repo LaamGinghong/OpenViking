@@ -13,7 +13,7 @@ import { dashboardLabels as resolveDashboardLabels } from './dashboard-labels.js
 
 import { FileBrowserActionBar } from '../../components/file-browser-action-bar/file-browser-action-bar.js';
 import type { FileBrowserActionBarProps } from '../../components/file-browser-action-bar/types.js';
-import { FileTree } from '../../components/file-tree/index.js';
+import { InternalFileTree } from '../../components/file-tree/file-tree.js';
 import type {
   FileTreeHandle,
   FileTreeLabels,
@@ -122,7 +122,7 @@ function FileBrowserTreePaneContent({
             </Button>
           </div>
         ) : null}
-        <FileTree
+        <InternalFileTree
           ref={treeRef}
           rows={rows}
           rowTrailingPosition="viewport-end-scroll"

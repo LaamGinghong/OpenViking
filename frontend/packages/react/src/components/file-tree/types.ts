@@ -530,11 +530,6 @@ interface FileTreeBaseProps extends RootAttributes {
    */
   rows: readonly FileTreeRow[];
   /**
-   * 默认按传入顺序渲染。设为 `context` 时，只按 Viking URI 首段调整根目录及其子树。
-   * Defaults to input order. `context` reorders root directory branches by Viking URI namespace.
-   */
-  rootOrder?: 'input' | 'context';
-  /**
    * 异步操作，提供方法后同名回调仅在成功时触发。
    * Optional async operations. Matching callbacks only fire on success.
    */

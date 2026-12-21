@@ -12,7 +12,7 @@ import {
 import { resolveCommandConsoleLabels } from './command-console-labels.js';
 import { CommandConsoleRecordItem } from './command-console-record.js';
 import { useCommandConsoleCompletion } from './use-command-console-completion.js';
-import type { CommandConsoleProps } from './types.js';
+import type { InternalCommandConsoleProps } from './command-console.js';
 import { getCommandConsoleCommandQuery } from './command-completion.js';
 import { formatCommandConsoleCommandInput } from './command-input.js';
 import { findCommandConsoleCommand } from './command-definitions.js';
@@ -42,7 +42,7 @@ export function CommandConsoleContent({
   labels,
   className,
   ...rest
-}: CommandConsoleProps & { value: string }) {
+}: InternalCommandConsoleProps & { value: string }) {
   const track = useTrack();
   const exposure = useExposure('console_command_panel_show');
   const locale = useLocale();

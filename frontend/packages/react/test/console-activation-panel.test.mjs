@@ -133,3 +133,24 @@ test('an unscoped adapter replacement reports each rejected eligibility check be
     await view.unmount();
   }
 });
+
+test('ConsoleActivationPanel renders custom slots and labels overrides', async () => {
+  const view = await mount(
+    panel({
+      activation: start,
+      labels: { title: 'Custom Title', description: 'Custom Description' },
+      slots: {
+        media: h('div', { 'data-slot': 'media' }, 'Media Slot'),
+        actions: h('div', { 'data-slot': 'actions' }, 'Actions Slot'),
+      },
+    }),
+  );
+  try {
+    assert.match(view.container.textContent, /Custom Title/);
+    assert.match(view.container.textContent, /Custom Description/);
+    assert.ok(view.container.querySelector('[data-slot="media"]'));
+    assert.ok(view.container.querySelector('[data-slot="actions"]'));
+  } finally {
+    await view.unmount();
+  }
+});

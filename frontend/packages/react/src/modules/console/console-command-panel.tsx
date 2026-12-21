@@ -18,7 +18,7 @@ import type { useConsole } from './use-console.js';
 
 const loadCommandConsole = () =>
   import('../../components/command-console/command-console.js').then(
-    ({ CommandConsole }) => ({ default: CommandConsole }),
+    ({ InternalCommandConsole }) => ({ default: InternalCommandConsole }),
   );
 
 export function ConsoleCommandPanel({

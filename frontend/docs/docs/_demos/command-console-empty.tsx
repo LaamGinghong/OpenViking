@@ -6,7 +6,6 @@ import type { CommandConsoleRecord } from '@openviking/react/components/command-
 import '@openviking/react/components/command-console/style.css';
 import {
   createCommandConsoleCommands,
-  createCommandConsoleCommandGroups,
   createCommandConsoleQuickCommands,
 } from '#command-console-commands';
 
@@ -26,7 +25,6 @@ export default function CommandConsoleEmpty() {
         records={records}
         value={value}
         commands={createCommandConsoleCommands(locale)}
-        commandGroups={createCommandConsoleCommandGroups(locale)}
         quickCommands={createCommandConsoleQuickCommands(locale)}
         onChange={setValue}
         onSubmit={(command) => {

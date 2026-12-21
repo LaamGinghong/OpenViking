@@ -2,11 +2,8 @@ import type { RootAttributes } from '../../shared/root-attributes.js';
 import type { TaskSnapshot } from '../../shared/task-tracking/types.js';
 export type CommandConsoleTask = TaskSnapshot;
 import type { ErrorFallback } from '../../shared/error-boundary/types.js';
-import type { ReactNode, Ref } from 'react';
-import type {
-  CommandConsoleCommandDefinition,
-  CommandConsoleCommandGroup,
-} from './command-catalog.js';
+import type { ReactNode } from 'react';
+import type { CommandConsoleCommandDefinition } from './command-catalog.js';
 
 /**
  * 一条执行记录的状态。
@@ -546,8 +543,6 @@ export interface CommandConsoleProps extends RootAttributes {
    * host when switching sessions or historical results.
    */
   records: readonly CommandConsoleRecord[];
-  /** Keyboard recall entries in submission order. Defaults to the displayed records. */
-  history?: readonly Pick<CommandConsoleRecord, 'command'>[];
   /**
    * 内置空态和有记录时输入框上方的快捷入口；name 按顺序匹配 commands，
    * 未命中的名称跳过，重复名称只保留首次出现。
@@ -561,8 +556,6 @@ export interface CommandConsoleProps extends RootAttributes {
   quickCommands?: readonly CommandConsoleQuickCommand[];
   /** 宿主提供的命令目录；省略时无候选和参数帮助，仍可提交文本。 */
   commands?: readonly CommandConsoleCommandDefinition[];
-  /** 宿主提供的分组名称与顺序；未声明的组按目录顺序追加。 */
-  commandGroups?: readonly CommandConsoleCommandGroup[];
   /**
    * 传入时受控。省略时组件在提交成功后清空本地输入。
    * Omit to manage the draft locally and clear it on successful submission.
@@ -570,13 +563,6 @@ export interface CommandConsoleProps extends RootAttributes {
   value?: string;
   /** 受控时省略此项只读。Controlled input is read-only without this callback. */
   onChange?: (value: string) => void;
-  /**
-   * 是否禁用命令输入与提交，缺省为 `false`。
-   * 禁用时的提示文案由 `labels.unavailableMessage` 提供。
-   * Whether command input and submission are disabled; defaults to `false`.
-   * Disabled copy comes from `labels.unavailableMessage`.
-   */
-  inputDisabled?: boolean;
   /**
    * 执行中暂时锁定输入与提交，不展示不可用提示；进度由 records 展示。
    * Temporarily locks input and submission while executing, without an
@@ -616,11 +602,4 @@ export interface CommandConsoleProps extends RootAttributes {
    * the host owns navigation. Without a handler, text links use their native href.
    */
   onOpenUri?: (uri: string) => void;
-  /**
-   * 复制成功后触发，参数为已复制的文本；复制失败时不触发。
-   * Called after copying succeeds, with the copied text; not called on failure.
-   */
-  onCopy?: (text: string) => void;
-  /** 获取实际命令输入框，可用于程序聚焦。Accesses the command textarea for programmatic focus. */
-  inputRef?: Ref<HTMLTextAreaElement>;
 }

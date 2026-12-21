@@ -64,6 +64,7 @@ function findRow(root: HTMLElement | null, id: string) {
  * operations.
  */
 export type InternalFileTreeProps = FileTreeProps & {
+  rootOrder?: 'input' | 'context';
   expandOnUnselectableClick?: boolean;
   getRowAttributes?: FileTreeRowAttributes;
 };

@@ -47,7 +47,7 @@ export interface ContextPickerSlots extends Pick<
 /** 文件与目录选择弹窗；宿主提供数据并处理请求。The host owns requests and the confirmed value. */
 interface ContextPickerBaseProps extends Pick<
   FileTreeProps,
-  'rows' | 'treeLoading' | 'rootOrder'
+  'rows' | 'treeLoading'
 > {
   /** 弹窗标题，省略时使用内置文案。Dialog title. */
   title?: string;
@@ -75,6 +75,7 @@ interface ContextPickerBaseProps extends Pick<
   error?: ReactNode;
   /** 没有已选条目时，打开后展开并定位到这个目录。Reveals this directory instead. */
   defaultRevealUri?: string;
+  rootOrder?: 'input' | 'context';
   /** 自定义目录行、确认区或异常展示。Overrides for rows, confirmation and errors. */
   slots?: ContextPickerSlots;
   /** 按需覆盖内置文案。Override individual labels. */

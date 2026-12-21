@@ -65,21 +65,20 @@ Switch the trailing position and scroll horizontally to compare the pinned and s
 <Tabs>
 <Tab label="Props">
 
-| Property            | Description                                                                                                                     | Type                                                   | Default          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------- |
-| rows                | Visible rows in render order                                                                                                    | `readonly FileTreeRow[]`                               | Required         |
-| selectedKey         | `id` of the selected row, owned by your app                                                                                     | `string \| null`                                       | -                |
-| selectedKeys        | Selected row IDs. Mutually exclusive with selectedKey.                                                                          | `readonly string[]`                                    | -                |
-| rootOrder           | Order of root directories; `'context'` sorts them as `user`, `session`, `agent`, `resources`, with other directories after them | `'input' \| 'context'`                                 | `'input'`        |
-| rowTrailingPosition | Controls trailing content placement and horizontal scrolling for long names                                                     | `'row-end' \| 'viewport-end' \| 'viewport-end-scroll'` | `'viewport-end'` |
-| treeLoading         | Show the initial tree placeholder. Refreshing existing rows is separate.                                                        | `boolean`                                              | false            |
-| operations          | Guards against duplicate row actions. Selection and expansion can report success.                                               | `FileTreeOperations`                                   | -                |
-| onRowSelect         | Handles selection directly. With operations.select, only a successful operation on a still-valid row notifies the host.         | `(row: FileTreeEntryRow) => void`                      | -                |
-| onToggleExpand      | Expand or collapse a folder. With an operation, called on success only.                                                         | `(row: FileTreeEntryRow) => void`                      | -                |
-| slots               | Custom rows and state views; see the Slots tab for individual fields                                                            | `FileTreeSlots`                                        | -                |
-| labels              | Overrides interface text                                                                                                        | `FileTreeLabels`                                       | -                |
-| className, style    | Root style and layout with accessibility, focus and keyboard attributes, and `aria-label` also names the tree                   | HTML attributes                                        | -                |
-| ref                 | Gives access to `FileTreeHandle` for finding row elements or scrolling to a row                                                 | `Ref<FileTreeHandle>`                                  | -                |
+| Property            | Description                                                                                                             | Type                                                   | Default          |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------- |
+| rows                | Visible rows in render order                                                                                            | `readonly FileTreeRow[]`                               | Required         |
+| selectedKey         | `id` of the selected row, owned by your app                                                                             | `string \| null`                                       | -                |
+| selectedKeys        | Selected row IDs. Mutually exclusive with selectedKey.                                                                  | `readonly string[]`                                    | -                |
+| rowTrailingPosition | Controls trailing content placement and horizontal scrolling for long names                                             | `'row-end' \| 'viewport-end' \| 'viewport-end-scroll'` | `'viewport-end'` |
+| treeLoading         | Show the initial tree placeholder. Refreshing existing rows is separate.                                                | `boolean`                                              | false            |
+| operations          | Guards against duplicate row actions. Selection and expansion can report success.                                       | `FileTreeOperations`                                   | -                |
+| onRowSelect         | Handles selection directly. With operations.select, only a successful operation on a still-valid row notifies the host. | `(row: FileTreeEntryRow) => void`                      | -                |
+| onToggleExpand      | Expand or collapse a folder. With an operation, called on success only.                                                 | `(row: FileTreeEntryRow) => void`                      | -                |
+| slots               | Custom rows and state views; see the Slots tab for individual fields                                                    | `FileTreeSlots`                                        | -                |
+| labels              | Overrides interface text                                                                                                | `FileTreeLabels`                                       | -                |
+| className, style    | Root style and layout with accessibility, focus and keyboard attributes, and `aria-label` also names the tree           | HTML attributes                                        | -                |
+| ref                 | Gives access to `FileTreeHandle` for finding row elements or scrolling to a row                                         | `Ref<FileTreeHandle>`                                  | -                |
 
 </Tab>
 <Tab label="Slots">
@@ -300,7 +299,6 @@ Semantic key of a directory. The component matches it from the structure of a ro
 - Your app owns the tree state: expansion, selection and children loading all live there, and the component only renders `rows`. After an expand or a select, update `expanded` and `selectedKey` and pass the rows in again.
 - `rows` is a flat list rendered in the order you pass it and indented by `depth`; the component does not check how rows relate to each other. Place child rows and their state rows right after the parent, with a `depth` one higher.
 - Rows are plain objects, so you can sort, filter or trim them by permission before passing them in.
-- `rootOrder="context"` orders root directories by the first URI segment as `user → session → agent → resources`, accepting singular and plural forms (such as `users` and `agents`); other directories follow in their original order. Only root-level directory rows are sorted, and each moves together with its subtree. Root-level file rows and state rows, such as a paging row, stay in place.
 
 ### Row actions
 

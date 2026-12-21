@@ -34,9 +34,6 @@ export interface FileTreeRowContext {
   text: ResolvedLabels;
   /** 目录说明的宿主覆盖，用于解析内置说明。Host overrides for directory copy. */
   infoLabels?: FileTreeInfoLabels;
-  /** 当前选中的行 id。Currently selected row id. */
-  selectedKey?: string | null;
-  selectedKeys?: readonly string[];
   renderRowLeading?: (row: FileTreeEntryRow) => ReactNode;
   rowTrailingPosition?: FileTreeProps['rowTrailingPosition'];
   /** 当前展示浮层的行 id。Row whose tooltip is showing. */

@@ -458,7 +458,7 @@ html.dark .ov-file-tree__body {
 }
 
 .ov-file-tree__row[data-trailing-position='viewport-end-scroll']
-  > .ov-file-tree__trailing[data-overlapping-label]::before {
+  > .ov-file-tree__trailing:not(:empty)::before {
   position: absolute;
   inset-block: 0;
   inset-inline-start: -10px;
@@ -467,6 +467,12 @@ html.dark .ov-file-tree__body {
   pointer-events: none;
   background: inherit;
   mask-image: linear-gradient(to right, transparent, black);
+  opacity: 0;
+}
+
+.ov-file-tree__row[data-trailing-position='viewport-end-scroll']
+  > .ov-file-tree__trailing[data-overlapping-label]::before {
+  opacity: 1;
 }
 
 .ov-file-tree__info-popover {

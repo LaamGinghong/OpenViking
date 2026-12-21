@@ -1,5 +1,5 @@
 import { useTrack } from '../../shared/analytics/use-track.js';
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 
 import type {
   FileTreeEntryRow,
@@ -49,80 +49,99 @@ export function useFileTreeActions(props: ActionProps) {
     return () => operations.clear();
   }, []);
 
-  const { select, toggleExpand, loadMore, retry } = props.operations ?? {};
+  const hasSelect = Boolean(props.operations?.select || props.onRowSelect);
+  const hasToggleExpand = Boolean(
+    props.operations?.toggleExpand || props.onToggleExpand,
+  );
+  const hasLoadMore = Boolean(props.operations?.loadMore);
+  const hasRetry = Boolean(props.operations?.retry);
 
-  async function run<T>(
-    key: string,
-    execute: (value: T) => Promise<void>,
-    notify: ((value: T) => void) | undefined,
-    value: T,
-    entry?: FileTreeEntryRow,
-  ) {
-    if (pending.current.has(key)) return;
-    if (key.startsWith('select:')) track('file_tree_entry_select');
-    const task = { entry };
-    pending.current.set(key, task);
-    try {
-      await execute(value);
-      if (pending.current.get(key) !== task) return;
-    } catch {
-      return;
-    } finally {
-      if (pending.current.get(key) === task) pending.current.delete(key);
+  return useMemo(() => {
+    async function run<T>(
+      key: string,
+      execute: (value: T) => Promise<void>,
+      notify: ((value: T) => void) | undefined,
+      value: T,
+      entry?: FileTreeEntryRow,
+    ) {
+      if (pending.current.has(key)) return;
+      if (key.startsWith('select:')) track('file_tree_entry_select');
+      const task = { entry };
+      pending.current.set(key, task);
+      try {
+        await execute(value);
+        if (pending.current.get(key) !== task) return;
+      } catch {
+        return;
+      } finally {
+        if (pending.current.get(key) === task) pending.current.delete(key);
+      }
+      notify?.(value);
     }
-    notify?.(value);
-  }
 
-  return {
-    onRowSelect: select
-      ? (row: FileTreeEntryRow) =>
-          void run(
-            `select:${row.id}`,
-            select,
-            (value) => committed.current.onRowSelect?.(value),
-            row,
-            row,
-          )
-      : props.onRowSelect
+    return {
+      onRowSelect: hasSelect
         ? (row: FileTreeEntryRow) => {
-            track('file_tree_entry_select');
-            props.onRowSelect?.(row);
+            const latest = committed.current;
+            const execute = latest.operations?.select;
+            if (execute) {
+              void run(
+                `select:${row.id}`,
+                execute,
+                (value) => committed.current.onRowSelect?.(value),
+                row,
+                row,
+              );
+              return;
+            }
+            if (latest.onRowSelect) {
+              track('file_tree_entry_select');
+              latest.onRowSelect(row);
+            }
           }
         : undefined,
-    onToggleExpand: toggleExpand
-      ? (row: FileTreeEntryRow) =>
-          void (() => {
-            if (pending.current.has(`toggle:${row.id}`)) return;
-            track(
-              row.expanded
-                ? 'file_tree_directory_collapse'
-                : 'file_tree_directory_expand',
-            );
-            return run(
-              `toggle:${row.id}`,
-              toggleExpand,
-              (value) => committed.current.onToggleExpand?.(value),
-              row,
-              row,
-            );
-          })()
-      : props.onToggleExpand
+      onToggleExpand: hasToggleExpand
         ? (row: FileTreeEntryRow) => {
-            track(
-              row.expanded
-                ? 'file_tree_directory_collapse'
-                : 'file_tree_directory_expand',
-            );
-            props.onToggleExpand?.(row);
+            const latest = committed.current;
+            const execute = latest.operations?.toggleExpand;
+            if (execute) {
+              if (pending.current.has(`toggle:${row.id}`)) return;
+              track(
+                row.expanded
+                  ? 'file_tree_directory_collapse'
+                  : 'file_tree_directory_expand',
+              );
+              void run(
+                `toggle:${row.id}`,
+                execute,
+                (value) => committed.current.onToggleExpand?.(value),
+                row,
+                row,
+              );
+              return;
+            }
+            if (latest.onToggleExpand) {
+              track(
+                row.expanded
+                  ? 'file_tree_directory_collapse'
+                  : 'file_tree_directory_expand',
+              );
+              latest.onToggleExpand(row);
+            }
           }
         : undefined,
-    onLoadMore: loadMore
-      ? (row: FileTreeLoadMoreRow) =>
-          void run(`load:${row.id}`, loadMore, undefined, row)
-      : undefined,
-    onRetry: retry
-      ? (row: FileTreeErrorRow) =>
-          void run(`retry:${row.id}`, retry, undefined, row)
-      : undefined,
-  };
+      onLoadMore: hasLoadMore
+        ? (row: FileTreeLoadMoreRow) => {
+            const execute = committed.current.operations?.loadMore;
+            if (execute) void run(`load:${row.id}`, execute, undefined, row);
+          }
+        : undefined,
+      onRetry: hasRetry
+        ? (row: FileTreeErrorRow) => {
+            const execute = committed.current.operations?.retry;
+            if (execute) void run(`retry:${row.id}`, execute, undefined, row);
+          }
+        : undefined,
+    };
+  }, [hasSelect, hasToggleExpand, hasLoadMore, hasRetry, track]);
 }

@@ -1,8 +1,5 @@
 import { Button } from '@arco-design/web-react';
-import {
-  displayNameFromUri,
-  nameFromUri,
-} from '../../shared/directory-tree/rows.js';
+import { nameFromUri } from '../../shared/directory-tree/rows.js';
 import { tagData } from '../../shared/monitoring/data.js';
 import { MonitoringFlow } from '../../shared/monitoring/flow-context.js';
 import { useRenderErrors } from './file-browser-labels.js';
@@ -19,11 +16,14 @@ import type {
   FileTreeLabels,
 } from '../../components/file-tree/index.js';
 import { FileBrowserToolbar } from './file-browser-toolbar.js';
-import { WikiBookIcon } from '../../icons/index.js';
-import { DashboardIndicator } from './dashboard-indicator.js';
-import { fileTypeIcon } from './fs-icon.js';
+import {
+  FILE_BROWSER_TREE_SLOTS,
+  FileBrowserTreeSlotsContext,
+  type FileBrowserTreeSlotsContextValue,
+} from './file-browser-tree-slots.js';
 import type { FileBrowserApi } from './file-browser-state-types.js';
 import type { FileBrowserDashboardLabels } from './types.js';
+import { useStableCallback } from './use-stable-callback.js';
 
 /**
  * 左栏：内置操作栏、搜索行与目录树。
@@ -85,6 +85,24 @@ function FileBrowserTreePaneContent({
       ),
     [browser.rows],
   );
+  const openDashboard = useStableCallback(browser.actions.openDashboard);
+  const slotContext = useMemo<FileBrowserTreeSlotsContextValue>(
+    () => ({
+      dashboards: browser.dashboards,
+      dashboardLabels,
+      openDashboard,
+    }),
+    [browser.dashboards, dashboardLabels, openDashboard],
+  );
+  const operations = useMemo(
+    () => ({
+      select: browser.actions.select,
+      loadMore: browser.actions.loadMore,
+      retry: browser.actions.retry,
+    }),
+    [browser.actions.select, browser.actions.loadMore, browser.actions.retry],
+  );
+  const handleToggleExpand = useStableCallback(browser.actions.toggleExpand);
   const spans = browser.treeMonitoring.map((operation) => operation.span);
   tagData(spans[0]?.binding, rows, spans);
   return (
@@ -122,42 +140,20 @@ function FileBrowserTreePaneContent({
             </Button>
           </div>
         ) : null}
-        <InternalFileTree
-          ref={treeRef}
-          rows={rows}
-          rowTrailingPosition="viewport-end-scroll"
-          rootOrder={rootUri === 'viking://' ? 'context' : 'input'}
-          selectedKey={browser.selectedId}
-          treeLoading={!browser.isReady}
-          labels={treeLabels}
-          slots={{
-            directoryIcon: ({ row, children }) => {
-              const dashboard = browser.dashboards.get(row.uri);
-              return dashboard?.kind === 'wiki' && dashboard.isRoot ? (
-                <WikiBookIcon width={14} height={14} />
-              ) : (
-                children
-              );
-            },
-            fileIcon: ({ row }) => fileTypeIcon(displayNameFromUri(row.uri)),
-            rowTrailing: ({ row }) => {
-              const dashboard = browser.dashboards.get(row.uri);
-              return dashboard ? (
-                <DashboardIndicator
-                  dashboard={dashboard}
-                  labels={dashboardLabels}
-                  onOpen={browser.actions.openDashboard}
-                />
-              ) : null;
-            },
-          }}
-          onToggleExpand={(row) => void browser.actions.toggleExpand(row)}
-          operations={{
-            select: browser.actions.select,
-            loadMore: browser.actions.loadMore,
-            retry: browser.actions.retry,
-          }}
-        />
+        <FileBrowserTreeSlotsContext.Provider value={slotContext}>
+          <InternalFileTree
+            ref={treeRef}
+            rows={rows}
+            rowTrailingPosition="viewport-end-scroll"
+            rootOrder={rootUri === 'viking://' ? 'context' : 'input'}
+            selectedKey={browser.selectedId}
+            treeLoading={!browser.isReady}
+            labels={treeLabels}
+            slots={FILE_BROWSER_TREE_SLOTS}
+            onToggleExpand={(row) => void handleToggleExpand(row)}
+            operations={operations}
+          />
+        </FileBrowserTreeSlotsContext.Provider>
       </div>
     </>
   );

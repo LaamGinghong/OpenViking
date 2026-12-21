@@ -101,6 +101,13 @@ export function ReferencePicker({
   useEffect(() => {
     queryChange.current?.(query);
   }, [query, remoteSearch]);
+  const treeLabels = useMemo(
+    () => ({
+      expand: labels.expandReference,
+      collapse: labels.collapseReference,
+    }),
+    [labels.expandReference, labels.collapseReference],
+  );
   return (
     <div
       ref={setSurface}
@@ -168,10 +175,7 @@ export function ReferencePicker({
               />
             ),
           }}
-          labels={{
-            expand: labels.expandReference,
-            collapse: labels.collapseReference,
-          }}
+          labels={treeLabels}
         />
       )}
     </div>

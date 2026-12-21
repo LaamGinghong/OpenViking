@@ -1,9 +1,15 @@
 import type { ReactElement, Ref } from 'react';
-import { rowSlots } from './file-tree-row-slots.js';
+import { useRowSlots } from './file-tree-row-slots.js';
 import { withMonitoring } from '../../shared/monitoring/with-monitoring.js';
 import { useExposure } from '../../shared/analytics/use-exposure.js';
 import { useI18nRevision } from '../../shared/locale-context.js';
-import { useImperativeHandle, useMemo, useRef } from 'react';
+import {
+  useCallback,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  type KeyboardEvent,
+} from 'react';
 
 import { orderContextRoots } from '../../shared/context-tree-root-order.js';
 import { resolveFileTreeLabels } from './file-tree-labels.js';
@@ -91,7 +97,7 @@ const FileTreeView: InternalFileTreeComponent = function FileTree({
   className,
   ...rest
 }: InternalFileTreeProps & { ref?: Ref<FileTreeHandle> }) {
-  useI18nRevision();
+  const i18nRevision = useI18nRevision();
   const { loadingFallback, emptyFallback, errorFallback } = slots ?? {};
   const exposure = useExposure('file_tree_show');
   const rootRef = useRef<HTMLDivElement>(null);
@@ -104,13 +110,30 @@ const FileTreeView: InternalFileTreeComponent = function FileTree({
     () => (rootOrder === 'context' ? orderContextRoots(rows) : rows),
     [rootOrder, rows],
   );
-  const text = resolveFileTreeLabels(labels);
+  const text = useMemo(() => {
+    void i18nRevision;
+    return resolveFileTreeLabels(labels);
+  }, [labels, i18nRevision]);
   const actions = useFileTreeActions({
     rows,
     operations,
     onRowSelect,
     onToggleExpand,
   });
+  const slotRenderers = useRowSlots(slots);
+  const onRowKeyDown = useCallback(
+    (
+      event: KeyboardEvent<HTMLDivElement>,
+      row: Parameters<FileTreeRowContext['onRowKeyDown']>[1],
+    ) =>
+      handleRowKeyDown(event, {
+        root: rootRef.current,
+        row,
+        onRowSelect: actions.onRowSelect,
+        onToggleExpand: actions.onToggleExpand,
+      }),
+    [actions.onRowSelect, actions.onToggleExpand],
+  );
 
   useImperativeHandle(
     ref,
@@ -128,24 +151,27 @@ const FileTreeView: InternalFileTreeComponent = function FileTree({
     [],
   );
 
-  const ctx: FileTreeRowContext = {
-    text,
-    infoLabels: text.info,
-    selectedKey,
-    selectedKeys,
-    rowTrailingPosition,
-    expandOnUnselectableClick,
-    getRowAttributes,
-    ...rowSlots(slots),
-    ...actions,
-    onRowKeyDown: (event, row) =>
-      handleRowKeyDown(event, {
-        root: rootRef.current,
-        row,
-        onRowSelect: actions.onRowSelect,
-        onToggleExpand: actions.onToggleExpand,
-      }),
-  };
+  const ctx = useMemo<FileTreeRowContext>(
+    () => ({
+      text,
+      infoLabels: text.info,
+      rowTrailingPosition,
+      expandOnUnselectableClick,
+      getRowAttributes,
+      ...slotRenderers,
+      ...actions,
+      onRowKeyDown,
+    }),
+    [
+      text,
+      rowTrailingPosition,
+      expandOnUnselectableClick,
+      getRowAttributes,
+      slotRenderers,
+      actions,
+      onRowKeyDown,
+    ],
+  );
 
   return (
     <div
@@ -166,6 +192,8 @@ const FileTreeView: InternalFileTreeComponent = function FileTree({
       >
         <FileTreeBody
           rows={visibleRows}
+          selectedKey={selectedKey}
+          selectedKeys={selectedKeys}
           treeLoading={treeLoading}
           text={text}
           loadingFallback={loadingFallback}

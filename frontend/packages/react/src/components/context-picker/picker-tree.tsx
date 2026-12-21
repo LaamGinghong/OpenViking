@@ -1,20 +1,29 @@
-import { Button, Input, Checkbox } from '@arco-design/web-react';
+import { Button, Input } from '@arco-design/web-react';
 import {
-  createContext,
-  useContext,
   useCallback,
+  useLayoutEffect,
+  useMemo,
   useRef,
   type RefObject,
 } from 'react';
 
 import CloseIcon from '../../../../icons/svg/viking-bot/remove.svg?react';
-
-import { CheckIcon } from '../../icons/index.js';
 import SearchIcon from '../../../../icons/svg/scope-switcher/search.svg?react';
 import { InternalFileTree } from '../file-tree/file-tree.js';
-import type { FileTreeHandle, FileTreeEntryRow } from '../file-tree/types.js';
+import type {
+  FileTreeEntryRow,
+  FileTreeHandle,
+  FileTreeRow,
+} from '../file-tree/types.js';
+import {
+  PickerCheck,
+  PickerRows,
+  PickerTrailing,
+  type PickerRowContext,
+  type SelectionStore,
+} from './picker-row-slots.js';
 import { normalizeUri } from './selection.js';
-import type { ContextPickerProps, PickerPanelProps } from './types.js';
+import type { PickerPanelProps } from './types.js';
 
 export function PickerTree({
   props,
@@ -39,6 +48,36 @@ export function PickerTree({
 }) {
   const { rows, multiple, operations, onQueryChange, query = '' } = props;
   const input = useRef<HTMLInputElement>(null);
+  const selectedRef = useRef(selected);
+  const selectRef = useRef(select);
+  const listenersRef = useRef(new Set<() => void>());
+
+  useLayoutEffect(() => {
+    selectRef.current = select;
+  }, [select]);
+
+  useLayoutEffect(() => {
+    selectedRef.current = selected;
+    for (const listener of listenersRef.current) {
+      listener();
+    }
+  }, [selected]);
+
+  const selectionStore = useMemo<SelectionStore>(
+    () => ({
+      subscribe: (listener) => {
+        listenersRef.current.add(listener);
+        return () => listenersRef.current.delete(listener);
+      },
+      isSelected: (uri) => selectedRef.current.has(uri),
+    }),
+    [],
+  );
+
+  const stableSelect = useCallback((row: FileTreeEntryRow) => {
+    selectRef.current(row);
+  }, []);
+
   const focusSearch = useCallback(
     (control: { dom?: HTMLInputElement | null } | null) => {
       const node = control?.dom ?? null;
@@ -47,11 +86,37 @@ export function PickerTree({
     },
     [],
   );
-  const selectedIds = rows
-    .filter(
-      (row) => row.kind === 'entry' && selected.has(normalizeUri(row.uri)),
-    )
-    .map((row) => row.id);
+
+  const getRowAttributes = useCallback(
+    (row: FileTreeRow) => ({
+      'aria-label': row.kind === 'entry' ? row.name : undefined,
+      'aria-disabled':
+        blocked || (row.kind === 'entry' && row.disabled) || undefined,
+    }),
+    [blocked],
+  );
+
+  const rowContext = useMemo<PickerRowContext>(
+    () => ({
+      selectionStore,
+      select: stableSelect,
+      blocked,
+      multiple,
+      Trailing: props.slots?.rowTrailing,
+    }),
+    [selectionStore, stableSelect, blocked, multiple, props.slots?.rowTrailing],
+  );
+
+  const selectedIds = useMemo(
+    () =>
+      rows
+        .filter(
+          (row) => row.kind === 'entry' && selected.has(normalizeUri(row.uri)),
+        )
+        .map((row) => row.id),
+    [rows, selected],
+  );
+
   return (
     <div
       className="ov-context-picker__tree-panel"
@@ -92,15 +157,7 @@ export function PickerTree({
           }}
         />
       ) : null}
-      <PickerRows.Provider
-        value={{
-          selected,
-          select,
-          blocked,
-          multiple,
-          Trailing: props.slots?.rowTrailing,
-        }}
-      >
+      <PickerRows.Provider value={rowContext}>
         <InternalFileTree
           ref={tree}
           rows={rows}
@@ -110,7 +167,7 @@ export function PickerTree({
           {...(multiple
             ? { selectedKeys: selectedIds }
             : { selectedKey: selectedIds[0] })}
-          onRowSelect={blocked || !props.onChange ? undefined : select}
+          onRowSelect={blocked || !props.onChange ? undefined : stableSelect}
           operations={
             blocked
               ? undefined
@@ -135,11 +192,7 @@ export function PickerTree({
                     : undefined,
                 }
           }
-          getRowAttributes={(row) => ({
-            'aria-label': row.kind === 'entry' ? row.name : undefined,
-            'aria-disabled':
-              blocked || (row.kind === 'entry' && row.disabled) || undefined,
-          })}
+          getRowAttributes={getRowAttributes}
           slots={{
             fileIcon: props.slots?.fileIcon,
             rowTooltip: props.slots?.rowTooltip,
@@ -152,49 +205,5 @@ export function PickerTree({
         />
       </PickerRows.Provider>
     </div>
-  );
-}
-
-// Keep slot types stable when the selected set or pending status changes.
-interface PickerRowContext {
-  selected: ReadonlySet<string>;
-  select: (row: FileTreeEntryRow) => void;
-  blocked: boolean;
-  multiple?: boolean;
-  Trailing?: NonNullable<ContextPickerProps['slots']>['rowTrailing'];
-}
-const PickerRows = createContext<PickerRowContext | null>(null);
-function PickerCheck({ row }: { row: FileTreeEntryRow }) {
-  const context = useContext(PickerRows);
-  if (!context) return null;
-  const { selected, select, blocked } = context;
-  return row.selectable === false ? null : (
-    <Checkbox
-      checked={selected.has(normalizeUri(row.uri))}
-      disabled={blocked || row.disabled}
-      tabIndex={-1}
-      className="ov-context-picker__check"
-      onClick={(event) => event.stopPropagation()}
-      onChange={() => select(row)}
-    >
-      <span className="ov-context-picker__sr">{row.name}</span>
-    </Checkbox>
-  );
-}
-function PickerTrailing({ row }: { row: FileTreeEntryRow }) {
-  const context = useContext(PickerRows);
-  if (!context) return null;
-  const { selected, multiple, Trailing } = context;
-  return (
-    <>
-      {Trailing && <Trailing row={row} />}
-      {!multiple && selected.has(normalizeUri(row.uri)) ? (
-        <CheckIcon
-          className="ov-context-picker__checked"
-          width={14}
-          height={14}
-        />
-      ) : null}
-    </>
   );
 }

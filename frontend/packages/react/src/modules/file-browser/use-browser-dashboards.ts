@@ -1,4 +1,7 @@
-import { markDashboardConflicts } from './mark-dashboard-conflicts.js';
+import {
+  markDashboardConflicts,
+  useStableDashboards,
+} from './mark-dashboard-conflicts.js';
 import type { ExperienceDataSource } from '../experience-dashboard/experience-data-source.js';
 import { useDashboardTab } from './use-dashboard-tab.js';
 import type { FileBrowserDashboardLabels, FileBrowserProps } from './types.js';
@@ -99,7 +102,7 @@ export function useBrowserDashboards({
     );
     return match ? { ...match, uri: target } : undefined;
   };
-  const dashboards = new Map(
+  const candidateDashboards = new Map(
     rows
       .filter((row) => row.kind === 'entry')
       .filter((row) => !row.disabled && row.selectable !== false)
@@ -128,7 +131,7 @@ export function useBrowserDashboards({
   const searchConflicts = useWikiConflictIndicators({
     rows,
     knownRows,
-    dashboardRows: dashboards,
+    dashboardRows: candidateDashboards,
     current,
     targets,
     rootUri,
@@ -147,13 +150,14 @@ export function useBrowserDashboards({
     requestOptions,
   });
   markDashboardConflicts(
-    dashboards,
+    candidateDashboards,
     current,
     searchConflicts.presence,
     conflicts.presence,
     identifyUri,
     resolve,
   );
+  const dashboards = useStableDashboards(candidateDashboards);
   const open = useCallback(
     (target: string) => {
       setOpened(target);

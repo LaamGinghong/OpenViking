@@ -1,6 +1,9 @@
+import { useMemo } from 'react';
 import { FileTreeFileTypeIcon, FileTreeFolderIcon } from './file-tree-icons.js';
 import type { FileTreeSlots } from './types.js';
 import type { FileTreeRowContext } from './file-tree-row-context.js';
+
+const suppressTooltip = () => null;
 
 export function rowSlots(
   slots?: FileTreeSlots,
@@ -24,7 +27,7 @@ export function rowSlots(
     renderRowTrailing: Trailing && ((row) => <Trailing row={row} />),
     renderRowTooltip:
       resolveTooltip === null
-        ? () => null
+        ? suppressTooltip
         : resolveTooltip && ((row) => resolveTooltip({ row })),
     renderRowIcon:
       FileIcon &&
@@ -41,4 +44,20 @@ export function rowSlots(
         </DirectoryIcon>
       )),
   };
+}
+
+export function useRowSlots(slots?: FileTreeSlots) {
+  const { rowLeading, rowTrailing, rowTooltip, fileIcon, directoryIcon } =
+    slots ?? {};
+  return useMemo(
+    () =>
+      rowSlots({
+        rowLeading,
+        rowTrailing,
+        rowTooltip,
+        fileIcon,
+        directoryIcon,
+      }),
+    [rowLeading, rowTrailing, rowTooltip, fileIcon, directoryIcon],
+  );
 }

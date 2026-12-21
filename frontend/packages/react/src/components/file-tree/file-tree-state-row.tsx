@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { memo, type ReactNode } from 'react';
 
 import { Button } from '@arco-design/web-react';
 import type { FileTreeRowContext } from './file-tree-row-context.js';
@@ -7,7 +7,7 @@ import type { FileTreeRow } from './types.js';
 import { FILE_TREE_ROW_ATTRIBUTE } from './types.js';
 
 /** 非条目行：加载、分页、失败与空态都只占一行，不参与选中。 */
-export function FileTreeStateRow({
+export const FileTreeStateRow = memo(function FileTreeStateRow({
   row,
   ctx,
 }: {
@@ -100,4 +100,4 @@ export function FileTreeStateRow({
     default:
       return null;
   }
-}
+});

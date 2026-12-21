@@ -1,6 +1,6 @@
 import { selectEntryRow } from './select-entry-row.js';
 import { Popover } from '@arco-design/web-react';
-import { type MouseEvent, useRef, useState } from 'react';
+import { memo, type MouseEvent, useRef, useState } from 'react';
 
 import { FileTreeFileTypeIcon, FileTreeFolderIcon } from './file-tree-icons.js';
 import { FileTreeEntryLabel } from './file-tree-entry-label.js';
@@ -18,11 +18,13 @@ import { FILE_TREE_ROW_ATTRIBUTE } from './types.js';
  * One entry row: chevron, icon, name, inline description, the row-end indicator
  * and the hover tooltip.
  */
-export function FileTreeRowView({
+export const FileTreeRowView = memo(function FileTreeRowView({
   row,
+  isSelected,
   ctx,
 }: {
   row: FileTreeEntryRow;
+  isSelected: boolean;
   ctx: FileTreeRowContext;
 }) {
   const anchorRef = useRef<HTMLSpanElement>(null);
@@ -30,7 +32,6 @@ export function FileTreeRowView({
   const [trailingHovered, setTrailingHovered] = useState(false);
   const {
     text,
-    selectedKey,
     getRowAttributes,
     renderRowTrailing,
     renderRowTooltip,
@@ -42,8 +43,6 @@ export function FileTreeRowView({
   const isDirectory = row.type === 'directory';
   const canExpand = isDirectory && row.hasChildren !== false;
   const isExpanded = Boolean(row.expanded);
-  const isSelected =
-    ctx.selectedKeys?.includes(row.id) ?? selectedKey === row.id;
   const pinTrailing =
     ctx.rowTrailingPosition === 'viewport-end' ||
     ctx.rowTrailingPosition === 'viewport-end-scroll';
@@ -182,4 +181,4 @@ export function FileTreeRowView({
       {rowNode}
     </Popover>
   );
-}
+});

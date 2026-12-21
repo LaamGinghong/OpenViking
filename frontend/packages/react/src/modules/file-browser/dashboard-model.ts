@@ -81,3 +81,24 @@ export function mergeDashboardTab(
 ) {
   return blocked ? null : dashboard ? [...(tabs ?? []), dashboard] : tabs;
 }
+
+export function dashboardsEqual(
+  previous: ReadonlyMap<string, FileBrowserDashboard>,
+  next: ReadonlyMap<string, FileBrowserDashboard>,
+) {
+  if (previous.size !== next.size) return false;
+  for (const [key, entry] of next) {
+    const prev = previous.get(key);
+    if (
+      !prev ||
+      prev.kind !== entry.kind ||
+      prev.uri !== entry.uri ||
+      prev.pendingConflicts !== entry.pendingConflicts ||
+      prev.isRoot !== entry.isRoot ||
+      prev.targetUri !== entry.targetUri
+    ) {
+      return false;
+    }
+  }
+  return true;
+}

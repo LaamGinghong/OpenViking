@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { IllustratedEmpty } from '../../shared/empty-state/illustrated-empty.js';
 
 import { FileTreeRowView } from './file-tree-entry-row.js';
@@ -18,6 +18,8 @@ function isWholeTreeError(rows: readonly FileTreeRow[]) {
 
 export interface FileTreeBodyProps {
   rows: readonly FileTreeRow[];
+  selectedKey?: string | null;
+  selectedKeys?: readonly string[];
   treeLoading: boolean;
   text: ResolvedLabels;
   loadingFallback?: ReactNode;
@@ -33,6 +35,8 @@ export interface FileTreeBodyProps {
  */
 export function FileTreeBody({
   rows,
+  selectedKey,
+  selectedKeys,
   treeLoading,
   text,
   loadingFallback,
@@ -40,6 +44,10 @@ export function FileTreeBody({
   emptyFallback,
   ctx,
 }: FileTreeBodyProps) {
+  const selectedKeySet = useMemo(
+    () => (selectedKeys ? new Set(selectedKeys) : null),
+    [selectedKeys],
+  );
   if (treeLoading) {
     return (
       <div className="ov-file-tree__state">
@@ -79,7 +87,16 @@ export function FileTreeBody({
     <div role="group" className="ov-file-tree__rows">
       {rows.map((row) =>
         row.kind === 'entry' ? (
-          <FileTreeRowView key={row.id} row={row} ctx={ctx} />
+          <FileTreeRowView
+            key={row.id}
+            row={row}
+            isSelected={
+              selectedKeySet
+                ? selectedKeySet.has(row.id)
+                : selectedKey === row.id
+            }
+            ctx={ctx}
+          />
         ) : (
           <FileTreeStateRow key={row.id} row={row} ctx={ctx} />
         ),

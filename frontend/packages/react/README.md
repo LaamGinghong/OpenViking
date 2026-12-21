@@ -7,7 +7,7 @@ React 19 business components and ready-to-use blocks for building context-databa
 ## Install
 
 ```bash
-pnpm add react@^19 react-dom@^19 @openviking/react @arco-design/web-react@2.66.15
+pnpm add react@^19 react-dom@^19 @openviking/react @arco-design/web-react@^2.66.15
 ```
 
 Add `@types/react@^19` and `@types/react-dom@^19` for TypeScript. Keep React and React DOM on matching 19.x versions.

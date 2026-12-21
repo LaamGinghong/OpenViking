@@ -7,7 +7,7 @@
 ## 安装
 
 ```bash
-pnpm add react@^19 react-dom@^19 @openviking/react @arco-design/web-react@2.66.15
+pnpm add react@^19 react-dom@^19 @openviking/react @arco-design/web-react@^2.66.15
 ```
 
 使用 TypeScript 时一并安装 `@types/react@^19` 与 `@types/react-dom@^19`，保持 `react` 与 `react-dom` 主版本一致。
